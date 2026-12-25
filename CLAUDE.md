@@ -182,44 +182,18 @@ so renaming a path silently drops it from mobile nav with no error. Update both.
 
 ## Analytics Configuration
 
-### Two Separate Analytics Systems:
-
-#### 1. Client-Side Tracking (React App)
+### Client-Side Tracking (React App)
 - **Purpose:** Real-time visitor tracking in production
 - **Configuration:** `.env` file (required for React app)
   - `REACT_APP_GA4_MEASUREMENT_ID=G-R42V1KNSVD` (Google Analytics)
   - `REACT_APP_CLARITY_PROJECT_ID=spov57zm48` (Microsoft Clarity)
 - **Used by:** `src/components/Template/Analytics-GA4.js`
 
-#### 2. Analytics Reporting (MCP Servers)
-- **Purpose:** Generate analytics reports via Claude Code
-- **Configuration:** No .env needed - all in MCP config
-- **Google Analytics 4:**
-  - Property ID: 499560505 (used directly in analytics-mcp calls)
-  - Accessed via analytics-mcp MCP server
-- **Microsoft Clarity:**
-  - Token is stored in `~/.config/claude-code/mcp_servers.json` in the clarity-aboutme args
-  - Uses same format as clarity-kanye: `--clarity_api_token=TOKEN`
-  - **Important:** The MCP server does NOT automatically use this token
-  - You MUST explicitly pass the token when calling the MCP:
-    ```bash
-    # Extract token from MCP config
-    grep "clarity-aboutme" -A 3 ~/.config/claude-code/mcp_servers.json | grep clarity_api_token | cut -d'=' -f2- | sed 's/"$//'
-    ```
-  - Then pass it explicitly in the function call:
-    ```javascript
-    mcp__clarity-aboutme__get-clarity-data({ 
-      token: extractedToken,  // Pass the token explicitly
-      numOfDays: 1,
-      metrics: [...] 
-    })
-    ```
-
-### Custom Analytics Reports
-- Located in `.claude/commands/analytics-report.md`
-- Usage: `/project:analytics-report [daily|weekly|biweekly|monthly]`
-- Reports saved to `analytics-reports/` directory (gitignored)
-- Combines GA4 and Clarity data for comprehensive insights
+### Reporting
+There is no reporting setup in this repo. The GA4 and Clarity MCP servers and the
+`/analytics-report` command were removed in December 2026 after going unused
+since August 2025. Old reports are still in `analytics-reports/` (gitignored).
+The GA4 property ID is 499560505 if reporting is ever set up again.
 
 ## Notes
 - `SideBar.js` renders its own `<section id="intro">` on every page. Page section
