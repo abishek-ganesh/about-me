@@ -2,7 +2,7 @@
 #
 # Everything on main goes live with the next release (see CLAUDE.md,
 # "Shipping"), so this gate runs on pushes to main and only there. Pushes to
-# other branches are untouched; pull requests are checked by GitHub Actions.
+# other branches are untouched. GitHub Actions repeats the same checks.
 #
 # Runs lint + a compile-only build. The old tests/ suite was a stub that always
 # reported success and was deleted in August 2026. Verify UI changes in a real

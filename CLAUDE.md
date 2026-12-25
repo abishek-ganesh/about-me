@@ -21,8 +21,8 @@ After making CSS or JS changes, always do a **hard refresh** in the browser to s
 ### Build & Deploy
 - `npm run build` - Build the production version (uses --openssl-legacy-provider flag)
 
-**Production is hosted on Vercel, which builds only the `live` branch.** Merging
-to `main` deploys nothing. See "Shipping" below.
+**Production is hosted on Vercel, which builds only the `live` branch.** Pushing
+or merging to `main` deploys nothing. See "Shipping" below.
 
 GitHub Pages and the `gh-pages` branch were retired in August 2026, along with
 the `npm run deploy` script and the `gh-pages` dependency. Do not reintroduce them.
@@ -32,18 +32,20 @@ the `npm run deploy` script and the `gh-pages` dependency. Do not reintroduce th
 Vercel's free plan allows 100 deployments a day, counted across every project in
 the account, and a build that is skipped or cancelled by an Ignored Build Step
 still counts. So nothing builds on Vercel except a release, and a release carries
-everything merged since the last one.
+everything that reached `main` since the last one.
 
 1. **Check locally.** `npm run test:pre-deploy` runs lint and a compile-only
    build. It needs no secrets, and there is no type check because the site is
    plain JavaScript. For UI changes, also look at the pages in a real browser
    against `npm run dev`. There are no Vercel previews.
-2. **Push once per pull request, when the work is finished.** Commit as often as
-   needed, on a branch, not on `main`. GitHub Actions ("Checks") repeats
-   `npm run test:pre-deploy` on the pull request.
-3. **Merge when the checks pass.** Report it as "merged, goes live with the next
-   release", never as "live".
-4. **Do not release after a merge.** The release runs by itself at 10:45 and
+2. **Everyday edits go straight to `main`.** GitHub Actions ("Checks") repeats
+   `npm run test:pre-deploy` on every push to `main`. If it fails, fix `main`
+   before the next release.
+3. **Bigger or riskier changes get a pull request.** Push once per pull request,
+   when the work is finished, and merge when the checks pass.
+4. **Report either one as "merged, goes live with the next release"**, never as
+   "live".
+5. **Do not release after a push or a merge.** The release runs by itself at 10:45 and
    22:45 UTC (2:45 AM and 2:45 PM Pacific, an hour later in summer) and does
    nothing when `main` has nothing new.
 
@@ -57,8 +59,8 @@ A release moves the `live` branch up to `main`, fast-forward only. Vercel builds
   https://github.com/abishek-ganesh/about-me/actions/workflows/release.yml, or
   `npm run release` from any checkout.
 - Release outside the schedule only when Abishek asks for one, or for an urgent
-  fix (the live site is broken or wrong right now). For an urgent fix, merge it
-  and run `npm run release` straight away.
+  fix (the live site is broken or wrong right now). For an urgent fix, get it
+  onto `main`, then run `npm run release` straight away.
 - See what is waiting: `git fetch origin && git log --oneline origin/live..origin/main`,
   or https://github.com/abishek-ganesh/about-me/compare/live...main.
 - Never commit to `live`, and never force-push it. It only ever points at a

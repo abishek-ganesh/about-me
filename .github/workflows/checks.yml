@@ -1,18 +1,20 @@
-# Lint and build for every pull request, in place of the Vercel
-# preview build. Vercel's free plan allows 100 deployments a day across the
+# Lint and build for every push to main and every pull request, in place of the
+# Vercel preview build. Vercel's free plan allows 100 deployments a day across the
 # whole account, so branches no longer build there. See CLAUDE.md, "Shipping".
 name: Checks
 
 on:
+  push:
+    branches: [main]
   pull_request:
     branches: [main]
 
 permissions:
   contents: read
 
-# A newer push to the same pull request replaces the run in progress.
+# A newer push to the same branch or pull request replaces the run in progress.
 concurrency:
-  group: checks-${{ github.event.pull_request.number }}
+  group: checks-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
