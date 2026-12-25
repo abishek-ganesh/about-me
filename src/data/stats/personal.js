@@ -34,7 +34,7 @@ const data = [
   {
     key: 'countries',
     label: 'Countries visited',
-    value: 16,
+    value: 17,
     link:
       'https://www.google.com/maps/d/u/1/edit?mid=1AAscWrtMqstqyYh8_4-nVF-cbpfYu7C9&usp=sharing',
   },
