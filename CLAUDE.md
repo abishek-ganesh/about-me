@@ -102,10 +102,7 @@ config is missing and the gate is silently off. Override a blocked push with
 
 ### Commit rules
 
-- **CRITICAL**: NEVER commit changes without explicit user approval
-  - Always ask "Should I commit these changes?" before running git add/commit
-  - Wait for user confirmation before committing
-  - User should review changes first with `git diff` or by testing locally
+- Commit as often as needed. No need to ask first.
 - NEVER add "Co-Authored-By" lines to commit messages.
 
 ### Hosting notes
