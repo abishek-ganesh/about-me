@@ -21,60 +21,92 @@ After making CSS or JS changes, always do a **hard refresh** in the browser to s
 ### Build & Deploy
 - `npm run build` - Build the production version (uses --openssl-legacy-provider flag)
 
-**Production is hosted on Vercel, which auto-builds from `main`.**
-Pushing to `main` IS the deploy. There is no separate deploy command.
+**Production is hosted on Vercel, which builds only the `live` branch.** Merging
+to `main` deploys nothing. See "Shipping" below.
 
-GitHub Pages and the `gh-pages` branch were retired in August 2026. The site had
-already moved to Vercel, so `npm run deploy` was force-pushing build output to a
-branch nothing served. The script, the `gh-pages` dependency, and the branch are
-all gone. Do not reintroduce them.
+GitHub Pages and the `gh-pages` branch were retired in August 2026, along with
+the `npm run deploy` script and the `gh-pages` dependency. Do not reintroduce them.
 
-**🚨 CRITICAL Deployment Process - ALWAYS FOLLOW THIS ORDER:**
-1. **Check First**: lint and compile BEFORE pushing
-   ```bash
-   npm run test:pre-deploy  # Runs lint + build:no-snap
-   ```
-2. **Only Push if Checks Pass**: pushing to main triggers the Vercel build
-   ```bash
-   git push origin main
-   ```
-3. **Verify Production**: after Vercel finishes, open the live site in a real
-   browser and look at the pages you changed. There is no automated production
-   check. See "Testing" below for why.
+## Shipping (read before you push)
 
-**Pre-push Hook (enforcement):**
-`.githooks/pre-push` gates pushes to `main`, since those deploy to production.
-It runs `npm run lint` and `npm run build:no-snap` and blocks the push if either
-fails. Pushes to other branches skip it entirely.
+Vercel's free plan allows 100 deployments a day, counted across every project in
+the account, and a build that is skipped or cancelled by an Ignored Build Step
+still counts. So nothing builds on Vercel except a release, and a release carries
+everything merged since the last one.
 
-Hooks live in `.githooks/` (versioned) rather than `.git/hooks/` (not versioned,
-lost on clone). Git only uses them after a **one-time setup per clone**:
+1. **Check locally.** `npm run test:pre-deploy` runs lint and a compile-only
+   build. It needs no secrets, and there is no type check because the site is
+   plain JavaScript. For UI changes, also look at the pages in a real browser
+   against `npm run dev`. There are no Vercel previews.
+2. **Push once per pull request, when the work is finished.** Commit as often as
+   needed, on a branch, not on `main`. GitHub Actions ("Checks") repeats
+   `npm run test:pre-deploy` on the pull request.
+3. **Merge when the checks pass.** Report it as "merged, goes live with the next
+   release", never as "live".
+4. **Do not release after a merge.** The release runs by itself at 10:45 and
+   22:45 UTC (2:45 AM and 2:45 PM Pacific, an hour later in summer) and does
+   nothing when `main` has nothing new.
+
+### Releasing
+
+A release moves the `live` branch up to `main`, fast-forward only. Vercel builds
+`live`, and only `live`, as one production deployment.
+
+- Scheduled: `.github/workflows/release.yml`, twice a day.
+- By hand: "Run workflow" at
+  https://github.com/abishek-ganesh/about-me/actions/workflows/release.yml, or
+  `npm run release` from any checkout.
+- Release outside the schedule only when Abishek asks for one, or for an urgent
+  fix (the live site is broken or wrong right now). For an urgent fix, merge it
+  and run `npm run release` straight away.
+- See what is waiting: `git fetch origin && git log --oneline origin/live..origin/main`,
+  or https://github.com/abishek-ganesh/about-me/compare/live...main.
+- Never commit to `live`, and never force-push it. It only ever points at a
+  commit that is on `main`.
+- GitHub turns off scheduled workflows in a public repo after 60 days without
+  activity. If releases stop, re-enable the workflow on its Actions page.
+
+To confirm a release, list the Vercel project's production deployments: the newest
+should be `READY` and its commit should equal `git rev-parse origin/live`. Then
+open the live site in a real browser and look at the pages that changed. If moving
+`live` produced no deployment (for example the daily limit was used up), pushing
+again does nothing, because `live` has not changed. Wait for the limit to lift and
+create one production deployment of `live` through the Vercel connector
+(`create_deployment` for the project `abishekganesh`, target `production`, ref
+`live`) or "Create Deployment" on the Vercel dashboard.
+
+### The settings behind it
+
+- Vercel, Settings, Environments: Production tracks the branch `live`. Preview
+  deployments are disabled, so no other branch builds.
+- `vercel.json` turns Git deployments off for `main` and `claude/**` as a second
+  guard. It must never list `live`.
+- Do not add an Ignored Build Step to save builds. Vercel counts a cancelled
+  build as a deployment.
+
+### Pre-push hook
+
+`.githooks/pre-push` runs lint and `build:no-snap` on pushes to `main` and blocks
+the push if either fails. Pushes to other branches skip it. Hooks live in
+`.githooks/` (versioned) and need a **one-time setup per clone**:
 
 ```bash
 git config core.hooksPath .githooks
 ```
 
-If a push to main completes without printing "pre-push: pushing to main...",
-that config is missing and the gate is silently off. Re-run the command above.
-
-This hook is the only automated gate that exists. Override a blocked push with
+If a push to main completes without printing "pre-push: pushing to main...", that
+config is missing and the gate is silently off. Override a blocked push with
 `git push --no-verify`.
 
-**Important Git & Deployment Process:**
-1. Always make code changes to the `main` branch
-2. **CRITICAL**: NEVER commit changes without explicit user approval
-   - Always ask "Should I commit these changes?" before running git add/commit
-   - Wait for user confirmation before committing
-   - User should review changes first with `git diff` or by testing locally
-3. Use `/git-quick` or regular git commands to commit and push to `main` (after approval)
-4. Vercel picks up the push automatically. Give it a minute before checking the
-   live site, or you will be looking at the previous build.
+### Commit rules
 
-**Remember**:
-- NEVER add "Co-Authored-By" lines to commit messages
-- NEVER auto-commit changes - always get user approval first!
-- ALWAYS run tests before pushing - catch issues before they go live!
-- Pushing to `main` updates the live website. There is no second deploy step.
+- **CRITICAL**: NEVER commit changes without explicit user approval
+  - Always ask "Should I commit these changes?" before running git add/commit
+  - Wait for user confirmation before committing
+  - User should review changes first with `git diff` or by testing locally
+- NEVER add "Co-Authored-By" lines to commit messages.
+
+### Hosting notes
 
 **Custom Domain Note:**
 - DNS points at Vercel. The apex 307-redirects to `www.abishekganesh.com`, which
@@ -97,7 +129,7 @@ This hook is the only automated gate that exists. Override a blocked push with
 ### Code Quality & Testing
 - `npm run lint` - Run ESLint on src directory
 - `npm test` - Run tests with react-scripts
-- `npm run test:pre-deploy` - lint + compile-only build (run before deploying!)
+- `npm run test:pre-deploy` - lint + compile-only build (run before pushing!)
 
 **There is no browser test suite.** The `tests/` directory used to hold one and
 was deleted in August 2026. It was a stub: every test function was a `try` block
@@ -202,14 +234,7 @@ The GA4 property ID is 499560505 if reporting is ever set up again.
 - Analytics reports directory is gitignored to prevent sensitive data exposure
 - Test artifacts (results, screenshots) are gitignored
 
-## Quick Reference - Deployment Checklist
-Before deploying any changes to production:
-1. ✅ `git diff` - Review all changes
-2. ✅ `npm run test:pre-deploy` - lint + compile-only build
-3. ✅ Check the changed pages in a real browser against `npm run dev`
-4. ✅ `git add <paths> && git commit` - Commit changes (with user approval)
-5. ✅ `git push origin main` - This deploys; Vercel builds from `main`
-6. ✅ Open the live site in a browser once Vercel finishes
+## Never commit survey data
 
 **Never commit `*.xlsx`.** Raw survey exports contain student PII and this repo
 is public. `.gitignore` covers them; keep it that way. Only aggregate numbers

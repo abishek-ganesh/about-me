@@ -18,6 +18,7 @@
     "lint": "eslint src",
     "test": "react-app-rewired test",
     "test:pre-deploy": "npm run lint && npm run build:no-snap",
+    "release": "git fetch origin main && git push origin origin/main:refs/heads/live",
     "analyze": "source-map-explorer 'build/static/js/*.js'",
     "build:analyze": "npm run build:no-snap && npm run analyze",
     "generate:webp": "node scripts/generate-webp.js"

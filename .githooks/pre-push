@@ -1,12 +1,12 @@
 #!/bin/sh
 #
-# Pushing to main IS the production deploy (Vercel auto-builds from main), so
-# this gate runs there and only there. Pushes to other branches are untouched.
+# Everything on main goes live with the next release (see CLAUDE.md,
+# "Shipping"), so this gate runs on pushes to main and only there. Pushes to
+# other branches are untouched; pull requests are checked by GitHub Actions.
 #
-# Runs lint + a compile-only build. This is the only automated gate the repo
-# has: the old tests/ suite was a stub that always reported success and was
-# deleted in August 2026. Verify UI changes in a real browser, not by trusting
-# a green test run.
+# Runs lint + a compile-only build. The old tests/ suite was a stub that always
+# reported success and was deleted in August 2026. Verify UI changes in a real
+# browser, not by trusting a green test run.
 #
 # Uses build:no-snap because react-snap intermittently fails to launch Chromium
 # and would make this flaky. Compile errors are what we actually need to catch.
@@ -22,7 +22,7 @@ done
 
 [ "$remote_main" -eq 1 ] || exit 0
 
-echo "pre-push: pushing to main deploys to production, running checks..."
+echo "pre-push: pushing to main, which goes live with the next release, running checks..."
 
 if ! npm run lint; then
   echo ""
@@ -39,5 +39,5 @@ if ! npm run build:no-snap >/tmp/prepush-build.log 2>&1; then
   exit 1
 fi
 
-echo "pre-push: lint and build clean, deploying to production."
+echo "pre-push: lint and build clean, pushing to main."
 exit 0
