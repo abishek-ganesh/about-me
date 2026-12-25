@@ -1,0 +1,66 @@
+# Puts everything on main live in one Vercel deployment.
+#
+# Vercel builds production from the `live` branch only. This workflow moves
+# `live` forward to main, which is the whole release. It runs twice a day and
+# does nothing when main has nothing new. To release now, press "Run workflow"
+# on this workflow's page, or run `npm run release`. See CLAUDE.md, "Shipping".
+name: Release to the live site
+
+on:
+  workflow_dispatch:
+  schedule:
+    # GitHub runs these in UTC and can start them some minutes late.
+    - cron: "45 10 * * *" # 2:45 AM Pacific (3:45 AM in summer)
+    - cron: "45 22 * * *" # 2:45 PM Pacific (3:45 PM in summer)
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Move live up to main
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Release main if it has anything new
+        run: |
+          set -euo pipefail
+          git fetch --quiet origin main
+          main_sha=$(git rev-parse origin/main)
+
+          if git fetch --quiet origin live 2>/dev/null; then
+            live_sha=$(git rev-parse FETCH_HEAD)
+          else
+            live_sha=""
+          fi
+
+          if [ "$main_sha" = "$live_sha" ]; then
+            echo "Nothing new on main since the last release. No deployment made." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          if [ -n "$live_sha" ] && ! git merge-base --is-ancestor "$live_sha" "$main_sha"; then
+            echo "::error::live has commits that main does not. Merge them into main first; a release never rewrites live."
+            exit 1
+          fi
+
+          {
+            echo "## Released to the live site"
+            echo
+            if [ -n "$live_sha" ]; then
+              git log --format='- %s' "$live_sha..$main_sha"
+            else
+              echo "- First release: $(git log -1 --format=%s "$main_sha")"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          git push origin "$main_sha:refs/heads/live"
+          echo "live is now at $main_sha. Vercel builds it as one production deployment."
