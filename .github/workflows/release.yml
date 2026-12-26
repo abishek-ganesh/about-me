@@ -9,7 +9,7 @@ name: Release to the live site
 on:
   workflow_dispatch:
   schedule:
-    # GitHub runs these in UTC and can start them some minutes late.
+    # GitHub runs these in UTC and can start them hours late.
     - cron: "45 10 * * *" # 2:45 AM Pacific (3:45 AM in summer)
     - cron: "45 22 * * *" # 2:45 PM Pacific (3:45 PM in summer)
 

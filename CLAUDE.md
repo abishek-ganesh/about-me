@@ -45,9 +45,10 @@ everything that reached `main` since the last one.
    when the work is finished, and merge when the checks pass.
 4. **Report either one as "merged, goes live with the next release"**, never as
    "live".
-5. **Do not release after a push or a merge.** The release runs by itself at 10:45 and
-   22:45 UTC (2:45 AM and 2:45 PM Pacific, an hour later in summer) and does
-   nothing when `main` has nothing new.
+5. **Do not release after a push or a merge.** The release is scheduled for
+   10:45 and 22:45 UTC (2:45 AM and 2:45 PM Pacific, an hour later in summer) and
+   does nothing when `main` has nothing new. GitHub can start it hours late: the
+   first scheduled run started almost four hours after its time.
 
 ### Releasing
 
