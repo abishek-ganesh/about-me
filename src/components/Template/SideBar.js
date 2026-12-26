@@ -11,7 +11,8 @@ const now = new Date();
 const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
 // Weekday is shown lowercase ("thursday, November 26, 2026")
 const weekday = now.toLocaleDateString(undefined, { weekday: 'long' });
-const today = now.toLocaleDateString(undefined, options).replace(weekday, weekday.toLowerCase());
+// The prerendered copy is read on other days than the build, so it names no date
+const today = typeof window === 'undefined' ? 'today' : now.toLocaleDateString(undefined, options).replace(weekday, weekday.toLowerCase());
 
 const SideBar = ({ sections = [] }) => {
   const sidebarPhoto = getSidebarPhoto();

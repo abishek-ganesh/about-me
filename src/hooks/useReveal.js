@@ -16,7 +16,7 @@ const canObserve = () => typeof window !== 'undefined' && 'IntersectionObserver'
  */
 export const useReveal = ({ threshold = 0.1, rootMargin = '0px', disabled = false } = {}) => {
   const ref = useRef(null);
-  const [isVisible, setIsVisible] = useState(disabled);
+  const [isVisible, setIsVisible] = useState(disabled || typeof window === 'undefined');
 
   useEffect(() => {
     const el = ref.current;

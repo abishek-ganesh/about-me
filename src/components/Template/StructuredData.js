@@ -1,6 +1,7 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import PropTypes from 'prop-types';
+import { siteUrl } from '../../data/site';
 
 const StructuredData = ({ type, customData }) => {
   // Base person/organization schema
@@ -9,8 +10,8 @@ const StructuredData = ({ type, customData }) => {
     '@type': 'Person',
     name: 'Abishek Ganesh',
     alternateName: 'Abishek',
-    url: 'https://abishekganesh.com',
-    image: 'https://abishekganesh.com/images/august-2025/website-01.JPG',
+    url: siteUrl,
+    image: `${siteUrl}/images/august-2025/website-01.JPG`,
     jobTitle: 'VP of Technology & AI',
     worksFor: {
       '@type': 'Organization',
@@ -56,13 +57,8 @@ const StructuredData = ({ type, customData }) => {
     '@type': 'WebSite',
     name: 'Abishek Ganesh',
     alternateName: 'Abishek Ganesh Portfolio',
-    url: 'https://abishekganesh.com',
+    url: siteUrl,
     description: 'Personal site of Abishek Ganesh: VP of Technology & AI at Appa Health, AI instructor, and everything else he cares about.',
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: 'https://abishekganesh.com/?search={search_term_string}',
-      'query-input': 'required name=search_term_string',
-    },
   };
 
   // Breadcrumb schema (dynamic based on page)
@@ -75,7 +71,7 @@ const StructuredData = ({ type, customData }) => {
         '@type': 'ListItem',
         position: 1,
         name: 'Home',
-        item: 'https://abishekganesh.com',
+        item: siteUrl,
       },
     ];
 
@@ -85,7 +81,7 @@ const StructuredData = ({ type, customData }) => {
         '@type': 'ListItem',
         position: index + 2,
         name,
-        item: `https://abishekganesh.com/${segments.slice(0, index + 1).join('/')}`,
+        item: `${siteUrl}/${segments.slice(0, index + 1).join('/')}`,
       });
     });
 

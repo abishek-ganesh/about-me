@@ -129,17 +129,29 @@ config is missing and the gate is silently off. Override a blocked push with
 
 **Custom Domain Note:**
 - DNS points at Vercel. The apex 307-redirects to `www.abishekganesh.com`, which
-  is the canonical URL (note `package.json` `homepage` still lists the apex).
+  is the canonical URL.
 - `public/CNAME` is a leftover from GitHub Pages and no longer affects hosting.
 
-**Prerendering Caveat:**
-- The build runs `react-snap`, but Vercel serves the SPA shell rather than the
-  prerendered HTML. `curl https://www.abishekganesh.com/resume` returns a ~6KB
-  shell with no content; it renders correctly in a browser. Keep this in mind
-  when verifying deploys: check with a real browser, not curl + grep.
-- `react-snap` is also flaky locally and intermittently fails to launch Chromium
-  ("Navigation failed because browser has disconnected"). The code compiles fine
-  in those runs. Just retry the build.
+**Prerendering:**
+- `scripts/prerender.js` runs at the end of every build, Vercel's included. It
+  writes `build/<route>/index.html` with that page's title, description, share
+  tags, and structured data in the head, and the page's text inside `<noscript>`.
+  Link previews and crawlers that don't run JavaScript read this. Browsers ignore
+  `<noscript>`, so the app still starts from an empty `#root`.
+- It renders in Node, without a browser. Code that runs during render must not
+  touch `window` or `document` without a guard, or the build fails.
+- Pages come from `src/data/routes.js`: `/about` is `src/pages/About.js`.
+- Set tags in `layouts/Main.js`. Give each page a `title` and `description`. The
+  site address and the share image are in `src/data/site.js`.
+- The share image is `public/images/share-card.jpg`, a 1200x630 screenshot of
+  `scripts/share-card.html`. LinkedIn and others keep old previews for days; use
+  LinkedIn's Post Inspector to refresh one.
+- Unknown addresses get the homepage's HTML with a 200. The app then shows the
+  404 page and marks it `noindex`.
+- `npm run build:no-snap` is the same as `npm run build`. Vercel's project
+  settings call it by that name, so keep it.
+- `curl` shows the head tags and the noscript copy, which is enough to check link
+  previews. To check what visitors see, use a real browser.
 
 **Clean URLs (No Hash Routing):**
 - Uses BrowserRouter instead of HashRouter for URLs without # symbols
@@ -161,8 +173,8 @@ reinstate a suite that cannot fail.
 
 To actually verify a UI change, drive a real browser: use the Playwright MCP
 server, or a throwaway Node script against a real Chromium, and assert on
-computed styles or rendered text. Remember the prerendering caveat below:
-`curl` returns the SPA shell, so grepping HTML proves nothing either.
+computed styles or rendered text. `curl` only shows the
+prerendered copy, not what the app draws.
 
 ## Architecture
 

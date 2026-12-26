@@ -3,9 +3,8 @@ import { useLocation } from 'react-router-dom';
 
 const { NODE_ENV, REACT_APP_GA4_MEASUREMENT_ID, REACT_APP_CLARITY_PROJECT_ID } = process.env;
 
-// Check if we're in a real browser environment (not pre-rendering)
+// Check if we're in a real browser environment (not prerendering or a headless check)
 const isRealBrowser = typeof window !== 'undefined' && 
-  !navigator.userAgent.includes('ReactSnap') &&
   !window.navigator.userAgent.includes('HeadlessChrome');
 
 // Initialize Google Analytics 4
