@@ -11,8 +11,8 @@
     "url": "https://github.com/abishek-ganesh/about-me.git"
   },
   "scripts": {
-    "build": "NODE_OPTIONS='--openssl-legacy-provider' react-app-rewired build && react-snap",
-    "build:no-snap": "NODE_OPTIONS='--openssl-legacy-provider' react-app-rewired build",
+    "build": "NODE_OPTIONS='--openssl-legacy-provider' react-app-rewired build && react-snap && node scripts/write-version.js",
+    "build:no-snap": "NODE_OPTIONS='--openssl-legacy-provider' react-app-rewired build && node scripts/write-version.js",
     "start": "serve -s build",
     "dev": "NODE_OPTIONS='--openssl-legacy-provider' react-app-rewired start",
     "lint": "eslint src",

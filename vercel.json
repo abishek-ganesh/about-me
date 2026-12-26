@@ -6,6 +6,15 @@
       "claude/**": false
     }
   },
+  "headers": [
+    {
+      "source": "/version",
+      "headers": [
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
+        { "key": "Cache-Control", "value": "no-store" }
+      ]
+    }
+  ],
   "redirects": [
     {
       "source": "/survey",
