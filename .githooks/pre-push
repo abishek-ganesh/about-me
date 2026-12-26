@@ -8,9 +8,6 @@
 # reported success and was deleted in August 2026. Verify UI changes in a real
 # browser, not by trusting a green test run.
 #
-# Uses build:no-snap because react-snap intermittently fails to launch Chromium
-# and would make this flaky. Compile errors are what we actually need to catch.
-#
 # Bypass with `git push --no-verify` when you genuinely need to.
 
 remote_main=0

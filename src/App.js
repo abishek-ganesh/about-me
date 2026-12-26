@@ -1,5 +1,6 @@
 import React, { Suspense, lazy } from 'react';
 import { BrowserRouter, Switch, Route, Redirect } from 'react-router-dom';
+import { HelmetProvider } from 'react-helmet-async';
 import { DarkModeProvider } from './contexts/DarkModeContext';
 import LoadingSpinner from './components/common/LoadingSpinner';
 import quotes from './data/kanye';
@@ -25,27 +26,29 @@ const Teaching = lazy(() => import('./pages/Teaching'));
 const Vegan = lazy(() => import('./pages/Vegan'));
 
 const App = () => (
-  <DarkModeProvider>
-    <BrowserRouter>
-      <Suspense fallback={<LoadingSpinner fullPage size="large" text="Loading page..." />}>
-        <Switch>
-          <Route exact path="/" component={Index} />
-          <Route path="/about" component={About} />
-          <Route path="/teaching" component={Teaching} />
-          <Route path="/vegan" component={Vegan} />
-          <Route path="/postscript" component={Postscript} />
-          <Route path="/resume" component={Resume} />
-          {/* /stats and /contact merged into /postscript. Kept as redirects so old
-              links, the resume PDF, and email signatures still land. */}
-          <Redirect from="/stats" to="/postscript" />
-          <Redirect from="/contact" to="/postscript" />
-          <Redirect from="/notes" to="/postscript" />
-          <Redirect from="/voiceover" to="/" />
-          <Route component={NotFound} status={404} />
-        </Switch>
-      </Suspense>
-    </BrowserRouter>
-  </DarkModeProvider>
+  <HelmetProvider>
+    <DarkModeProvider>
+      <BrowserRouter>
+        <Suspense fallback={<LoadingSpinner fullPage size="large" text="Loading page..." />}>
+          <Switch>
+            <Route exact path="/" component={Index} />
+            <Route path="/about" component={About} />
+            <Route path="/teaching" component={Teaching} />
+            <Route path="/vegan" component={Vegan} />
+            <Route path="/postscript" component={Postscript} />
+            <Route path="/resume" component={Resume} />
+            {/* /stats and /contact merged into /postscript. Kept as redirects so old
+                links, the resume PDF, and email signatures still land. */}
+            <Redirect from="/stats" to="/postscript" />
+            <Redirect from="/contact" to="/postscript" />
+            <Redirect from="/notes" to="/postscript" />
+            <Redirect from="/voiceover" to="/" />
+            <Route component={NotFound} status={404} />
+          </Switch>
+        </Suspense>
+      </BrowserRouter>
+    </DarkModeProvider>
+  </HelmetProvider>
 );
 
 export default App;

@@ -1,38 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://abishekganesh.com/</loc>
-    <lastmod>2025-01-16</lastmod>
+    <loc>https://www.abishekganesh.com/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://abishekganesh.com/about</loc>
-    <lastmod>2025-01-16</lastmod>
+    <loc>https://www.abishekganesh.com/about</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://abishekganesh.com/resume</loc>
-    <lastmod>2025-01-16</lastmod>
+    <loc>https://www.abishekganesh.com/resume</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://abishekganesh.com/teaching</loc>
-    <lastmod>2025-01-16</lastmod>
+    <loc>https://www.abishekganesh.com/teaching</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://abishekganesh.com/vegan</loc>
-    <lastmod>2025-01-16</lastmod>
+    <loc>https://www.abishekganesh.com/vegan</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://abishekganesh.com/postscript</loc>
-    <lastmod>2026-09-20</lastmod>
+    <loc>https://www.abishekganesh.com/postscript</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

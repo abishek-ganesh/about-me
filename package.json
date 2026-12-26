@@ -1,7 +1,7 @@
 {
   "name": "personal-site",
   "version": "3.0.1",
-  "homepage": "https://abishekganesh.com",
+  "homepage": "https://www.abishekganesh.com",
   "license": "MIT",
   "engines": {
     "node": "24.x"
@@ -11,8 +11,8 @@
     "url": "https://github.com/abishek-ganesh/about-me.git"
   },
   "scripts": {
-    "build": "NODE_OPTIONS='--openssl-legacy-provider' react-app-rewired build && react-snap && node scripts/write-version.js",
-    "build:no-snap": "NODE_OPTIONS='--openssl-legacy-provider' react-app-rewired build && node scripts/write-version.js",
+    "build": "NODE_OPTIONS='--openssl-legacy-provider' react-app-rewired build && node scripts/prerender.js && node scripts/write-version.js",
+    "build:no-snap": "npm run build",
     "start": "serve -s build",
     "dev": "NODE_OPTIONS='--openssl-legacy-provider' react-app-rewired start",
     "lint": "eslint src",
@@ -34,8 +34,7 @@
     "react-dom": "^17.0.1",
     "react-helmet-async": "^1.0.7",
     "react-router-dom": "^5.2.0",
-    "react-scripts": "^3.0.1",
-    "react-snap": "^1.13.1"
+    "react-scripts": "^3.0.1"
   },
   "devDependencies": {
     "@testing-library/react": "^11.2.3",
@@ -62,35 +61,5 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
-  },
-  "reactSnap": {
-    "include": [
-      "/",
-      "/about",
-      "/resume",
-      "/stats",
-      "/teaching",
-      "/contact"
-    ],
-    "skipThirdPartyRequests": true,
-    "inlineCss": false,
-    "headless": true,
-    "puppeteerArgs": [
-      "--no-sandbox",
-      "--disable-setuid-sandbox",
-      "--disable-dev-shm-usage",
-      "--disable-web-security",
-      "--disable-features=IsolateOrigins,site-per-process"
-    ],
-    "source": "build",
-    "minifyHtml": {
-      "collapseWhitespace": false,
-      "removeComments": false
-    },
-    "fixWebpackChunksIssue": false,
-    "puppeteerExecutablePath": false,
-    "crawl": false,
-    "waitFor": 1000,
-    "navigationTimeout": 45000
   }
 }
