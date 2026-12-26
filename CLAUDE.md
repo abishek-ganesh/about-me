@@ -69,14 +69,32 @@ A release moves the `live` branch up to `main`, fast-forward only. Vercel builds
 - GitHub turns off scheduled workflows in a public repo after 60 days without
   activity. If releases stop, re-enable the workflow on its Actions page.
 
-To confirm a release, list the Vercel project's production deployments: the newest
-should be `READY` and its commit should equal `git rev-parse origin/live`. Then
-open the live site in a real browser and look at the pages that changed. If moving
-`live` produced no deployment (for example the daily limit was used up), pushing
-again does nothing, because `live` has not changed. Wait for the limit to lift and
-create one production deployment of `live` through the Vercel connector
-(`create_deployment` for the project `abishekganesh`, target `production`, ref
-`live`) or "Create Deployment" on the Vercel dashboard.
+To confirm a release, open https://www.abishekganesh.com/version. It returns the
+commit the site was built from and nothing else, and should equal
+`git rev-parse origin/live`. Then open the live site in a real browser and look at
+the pages that changed.
+
+**`live` at `main` does not prove a release.** Vercel can refuse a deployment,
+usually because the account's 100 a day are used up, and then `live` has moved but
+nothing was built. The release job (`.github/scripts/release.sh`) handles this:
+
+- After moving `live`, it waits up to 10 minutes for `/version` to answer with the
+  new commit, and fails if it never does.
+- On a later run, if `live` already equals `main` but the site still answers with
+  an older commit, it deletes `live` and pushes it again at the same commit. That
+  gives Vercel a new push to build.
+- If `live` equals `main` and `/version` gives no commit at all, it changes nothing
+  and only warns.
+- Do not use GitHub deployment records to tell whether Vercel built a release.
+  Vercel may not leave any.
+- `npm run release` only moves the branch. Check `/version` yourself afterwards. If
+  Vercel missed it, the next scheduled run or "Run workflow" retries.
+- Rolling back in the Vercel dashboard makes the site serve an older commit, which
+  looks like a missed build. Revert the bad commit on `main` too, or disable the
+  release workflow until it is fixed.
+
+`/version` is the file `build/version`, written by `scripts/write-version.js` at the
+end of the build from `VERCEL_GIT_COMMIT_SHA`. Local builds don't have it.
 
 ### The settings behind it
 
@@ -84,6 +102,7 @@ create one production deployment of `live` through the Vercel connector
   deployments are disabled, so no other branch builds.
 - `vercel.json` turns Git deployments off for `main` and `claude/**` as a second
   guard. It must never list `live`.
+- System environment variables are exposed to the build. `/version` needs that.
 - Do not add an Ignored Build Step to save builds. Vercel counts a cancelled
   build as a deployment.
 
