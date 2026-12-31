@@ -14,7 +14,7 @@ const Index = () => {
       <article className="post page homepage" id="index">
         {/* Hero Section */}
         <section id="hero" className="homepage-hero">
-          <HeroIntro headline={aboutContent.intro}>
+          <HeroIntro headline={aboutContent.intro} pauseAfter="ethically..">
             so I build AI that does, ethically..and my passion is teaching it to people with little
             to no technical background, so they can build the next generation of ethical AI products.
           </HeroIntro>

@@ -41,11 +41,13 @@
 
 // ---------------------------------------------------------------------------
 // Homepage headline: typed out character by character, then the line below it
-// (components/home/HeroIntro.js). Quick on purpose: about three seconds in all.
+// (components/home/HeroIntro.js). The headline is quick, then a pause, then the line
+// at a slower reading pace with a pause of its own. About eight seconds in all.
 // ---------------------------------------------------------------------------
 
 $hero-type-headline: 38ms; // per character
-$hero-type-line: 8ms;
+$hero-type-line: 25ms;
+$hero-type-pause: 1000ms; // after the headline, and after the line's pauseAfter phrase
 
 @keyframes heroType {
   from { opacity: 0; }
@@ -72,7 +74,19 @@ $hero-type-line: 8ms;
 
 .hero-description.hero-intro--play .hero-char {
   --type-step: #{$hero-type-line};
-  --type-at: calc(350ms + var(--hero-chars) * #{$hero-type-headline} + var(--i) * #{$hero-type-line});
+  --type-at: calc(
+    150ms + var(--hero-chars) * #{$hero-type-headline} + #{$hero-type-pause}
+    + var(--i) * #{$hero-type-line} + var(--pauses, 0) * #{$hero-type-pause}
+  );
+}
+
+// The caret waits on the last character typed before a pause
+.hero-tagline.hero-intro--play .hero-char--hold {
+  --type-step: #{$hero-type-headline + $hero-type-pause};
+}
+
+.hero-description.hero-intro--play .hero-char--hold {
+  --type-step: #{$hero-type-line + $hero-type-pause};
 }
 
 // Plain text for screen readers; the typed characters are aria-hidden
