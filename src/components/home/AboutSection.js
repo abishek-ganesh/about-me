@@ -1,6 +1,5 @@
 import React from 'react';
-import AnimatedPhoto from '../common/AnimatedPhoto';
-import { aboutContent, aboutPhoto } from '../../data/homepage';
+import { aboutContent } from '../../data/homepage';
 
 /**
  * AboutSection - Short bio and key highlights
@@ -17,16 +16,6 @@ const AboutSection = () => {
           </p>
         ))}
       </div>
-
-      <figure className="about-photo">
-        <AnimatedPhoto
-          src={aboutPhoto.src}
-          alt={aboutPhoto.alt}
-          size="full"
-          animation="slideUp"
-        />
-        <figcaption>{aboutPhoto.caption}</figcaption>
-      </figure>
     </div>
   );
 };
