@@ -21,7 +21,6 @@
   padding: 0.625rem;
   background: #fff; // Stays white in dark mode: the logos have dark wordmarks
   border: 1px solid var(--border-primary);
-  border-radius: 12px;
 
   img {
     height: 100%;
@@ -32,11 +31,7 @@
 }
 
 .course-school {
-  font-size: 0.875rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--text-secondary, #666);
+  font-size: 1.125rem;
   margin-bottom: 0.75rem;
 }
 
@@ -58,24 +53,19 @@
   display: flex;
   align-items: baseline;
   gap: 0.75rem;
-  padding: 0.5rem 0.75rem;
-  border-radius: 6px;
+  padding: 0.5rem 0;
   text-decoration: none;
   border-bottom: 0;
-  transition: background-color 0.2s ease, transform 0.2s ease;
 
-  &:hover {
-    background: var(--bg-card, rgba(0, 0, 0, 0.03));
-    transform: translateX(2px);
+  &:hover .course-title {
+    text-decoration: underline;
   }
 }
 
 .course-number {
   flex-shrink: 0;
   min-width: 4.5rem;
-  font-family: 'Fira Code', 'Courier New', monospace;
-  font-size: 0.8125rem;
-  color: var(--accent-primary, #2196f3);
+  font-size: 0.9375rem;
 }
 
 .course-title {

@@ -1,5 +1,5 @@
 // Site motion: page entrances, scroll reveals, the homepage headline, reading
-// progress, and card hover. Timing comes from the --motion-* tokens. Every moving
+// and progress. Timing comes from the --motion-* tokens. Every moving
 // part is switched off under prefers-reduced-motion at the bottom of this file.
 
 // ---------------------------------------------------------------------------
@@ -134,27 +134,70 @@ $hero-type-pause: 1000ms; // after the headline, and after the line's pauseAfter
 }
 
 // ---------------------------------------------------------------------------
-// Homepage signpost cards: lift on hover, arrow slides right
+// Lift: only things you can click move under the pointer, so movement always
+// means "click me". The shadow is a hard edge, never a blur. Text blocks have no
+// box at rest; the surface behind them (::before) appears with the lift.
 // ---------------------------------------------------------------------------
 
-.teaser-card {
-  transition:
-    transform var(--motion-fast) var(--motion-ease),
-    box-shadow var(--motion-fast) var(--motion-ease),
-    border-color var(--motion-fast) var(--motion-ease);
+.btn {
+  position: relative;
 }
 
-@media (hover: hover) {
-  .teaser-card:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-lg);
+.teaser-card,
+.card--link {
+  position: relative;
+  z-index: 0; // Keeps ::before behind this text but above the page
+  transition: transform var(--motion-fast) var(--motion-ease);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -1rem;
+    z-index: -1;
+    background: var(--bg-primary);
+    box-shadow: 0 0 0 1px var(--border-tertiary), 0 4px 0 1px var(--border-tertiary);
+    opacity: 0;
+    transition: opacity var(--motion-fast) var(--motion-ease);
+  }
+}
+
+@mixin lifted {
+  transform: translateY(-4px);
+
+  &::before {
+    opacity: 1;
   }
 
-  .teaser-card:hover .link-with-arrow {
-    color: var(--accent-primary);
+  // Fills the strip the card just left, so a pointer resting on the bottom edge
+  // doesn't drop it and pick it up again in a loop
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -1rem -1rem calc(-1rem - 4px);
+    z-index: -1;
+  }
+}
 
-    .arrow {
-      transform: translateX(4px);
+.teaser-card:focus-within,
+.card--link:focus-visible {
+  @include lifted;
+}
+
+// Phones have no hover, and a tap would leave the card stuck in the air
+@media (hover: hover) {
+  .teaser-card:hover,
+  .card--link:hover {
+    @include lifted;
+  }
+
+  .btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 3px 0 var(--border-tertiary);
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0 0 -2px;
     }
   }
 }
@@ -169,15 +212,16 @@ $hero-type-pause: 1000ms; // after the headline, and after the line's pauseAfter
     animation: none !important;
   }
 
+  .teaser-card,
+  .card--link,
+  .btn {
+    transform: none !important;
+    transition: none;
+  }
+
   .reveal {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
-  }
-
-  .teaser-card,
-  .teaser-card:hover {
-    transform: none;
-    transition: none;
   }
 }

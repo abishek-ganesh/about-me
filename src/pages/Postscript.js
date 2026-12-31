@@ -34,14 +34,13 @@ const Postscript = () => {
             src={postscriptPhoto.path}
             alt={postscriptPhoto.metadata?.description || 'Abishek Ganesh teaching'}
             size="medium"
-            shape="rounded"
             animation="fadeInScale"
             hoverEffect="brightness"
             className="postscript-photo"
             width={300}
             height={300}
           />
-          <div className="postscript-intro-text card card--gradient">
+          <div className="postscript-intro-text">
             <p className="u-text-lg u-mb-0">
               you have reached the end of the site, so here is the part that does not belong on any of the
               other pages: a few numbers I actually keep track of..the age below is live, counting up while

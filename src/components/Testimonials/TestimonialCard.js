@@ -21,9 +21,8 @@ const TestimonialCard = ({ testimonial, className = '' }) => {
   };
 
   return (
-    <div className={`card card--elevated testimonial-quote-card ${className}`}>
+    <div className={`card testimonial-quote-card ${className}`}>
       <div className="card-body">
-        <i className="fa fa-quote-left testimonial-quote-icon" aria-hidden="true" />
         <p className="testimonial-quote-text">
           &ldquo;{text}&rdquo;
         </p>

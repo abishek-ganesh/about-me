@@ -231,7 +231,8 @@ so renaming a path silently drops it from mobile nav with no error. Update both.
   tokens: page enter on `#main`, scroll reveal (`hooks/useReveal.js`, called once
   in `Main.js`), the homepage headline (`components/home/HeroIntro.js`, once per
   session), reading progress on pages at least 3 screens tall
-  (`hooks/useReadingProgress.js`), and signpost card hover. All of it is off under
+  (`hooks/useReadingProgress.js`), and a lift with a hard-edged shadow on hover.
+  Only clickable things lift; photos and plain text stay still. All of it is off under
   `prefers-reduced-motion`. New card types join the reveal by adding their class
   to `ITEM_SELECTOR` in `useReveal.js`.
 

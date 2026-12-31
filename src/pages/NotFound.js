@@ -25,8 +25,6 @@ const PageNotFound = () => {
             maxWidth: '500px', 
             width: '100%', 
             height: 'auto',
-            borderRadius: '8px',
-            boxShadow: '0 4px 6px rgba(0, 0, 0, 0.1)',
             marginBottom: '2rem'
           }}
         />

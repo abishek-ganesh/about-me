@@ -34,8 +34,8 @@ const Teaching = () => (
       </div>
 
       <section id="overview" className="section-content">
-        <div className="card card--gradient">
-          <div className="card-body u-text-center">
+        <div className="card">
+          <div className="card-body">
             <p className="u-text-lg u-mb-3">{nowTeaching.intro}</p>
             <a
               href="#voices"
@@ -62,8 +62,8 @@ const Teaching = () => (
           ))}
         </ol>
 
-        <div className="card card--elevated u-mt-4">
-          <div className="card-body u-text-center">
+        <div className="card u-mt-4">
+          <div className="card-body">
             <h3 className="u-mb-1">{nowTeaching.referenceApp.heading}</h3>
             <p className="u-mb-3">{nowTeaching.referenceApp.body}</p>
             <a
@@ -79,7 +79,7 @@ const Teaching = () => (
 
         <div className="grid grid--3 grid--gap-lg u-mt-4">
           {teachingStats.map((stat) => (
-            <div key={stat.label} className="card card--compact u-text-center">
+            <div key={stat.label} className="card">
               <span className="metric-value">{stat.value}</span>
               <span className="metric-label">{stat.label}</span>
               <p className="u-text-sm u-text-muted u-mt-1 u-mb-0">{stat.note}</p>
@@ -87,9 +87,9 @@ const Teaching = () => (
           ))}
         </div>
 
-        <div className="card card--elevated u-mt-4">
+        <div className="card u-mt-4">
           <div className="card-body">
-            <h3 className="u-text-primary u-mb-1">
+            <h3 className="u-mb-1">
               {startingPoint.headline}{' '}
               <span className="u-text-muted u-text-base">{startingPoint.sublabel}</span>
             </h3>
@@ -116,10 +116,10 @@ const Teaching = () => (
         </div>
         <div className="grid grid--3 grid--gap-lg">
           {transformationStories.map((story) => (
-            <div key={story.id} className="card card--elevated">
+            <div key={story.id} className="card">
               <div className="card-body">
-                <h4 className="u-text-primary u-mb-2">{story.after}</h4>
-                <p className="u-text-sm u-font-italic u-mb-2">&ldquo;{story.quote}&rdquo;</p>
+                <h4 className="u-mb-2">{story.after}</h4>
+                <p className="u-text-sm u-mb-2">&ldquo;{story.quote}&rdquo;</p>
                 <div className="u-text-sm u-font-semibold">- {story.name}</div>
                 <div className="u-text-sm u-text-muted u-mb-0">{story.before}</div>
               </div>
@@ -136,9 +136,9 @@ const Teaching = () => (
 
         <div className="grid grid--2 grid--gap-lg">
           {craft.pillars.map((pillar) => (
-            <div key={pillar.title} className="card card--elevated">
+            <div key={pillar.title} className="card">
               <div className="card-body">
-                <h4 className="u-text-primary u-mb-1">{pillar.title}</h4>
+                <h4 className="u-mb-1">{pillar.title}</h4>
                 <p className="u-mb-0">{pillar.body}</p>
               </div>
             </div>
@@ -156,9 +156,9 @@ const Teaching = () => (
           <p className="capstone-label">{capstone.briefsNote}</p>
           <div className="grid grid--2 grid--gap-lg">
             {capstone.briefs.map((brief) => (
-              <div key={brief.title} className="card card--elevated">
+              <div key={brief.title} className="card">
                 <div className="card-body">
-                  <h4 className="u-text-primary u-mb-1">{brief.title}</h4>
+                  <h4 className="u-mb-1">{brief.title}</h4>
                   <p className="u-mb-0">{brief.body}</p>
                 </div>
               </div>
@@ -169,16 +169,16 @@ const Teaching = () => (
         <h3 className="capstone-subheading">{capstone.requirementsHeading}</h3>
         <div className="grid grid--2 grid--gap-lg">
           {capstone.requirements.map((req) => (
-            <div key={req.title} className="card card--elevated">
+            <div key={req.title} className="card">
               <div className="card-body">
-                <h4 className="u-text-primary u-mb-1">{req.title}</h4>
+                <h4 className="u-mb-1">{req.title}</h4>
                 <p className="u-mb-0">{req.body}</p>
               </div>
             </div>
           ))}
         </div>
 
-        <div className="card card--gradient u-mt-4">
+        <div className="card u-mt-4">
           <div className="card-body">
             <p className="u-text-lg u-mb-0">{capstone.closing}</p>
           </div>
@@ -191,11 +191,11 @@ const Teaching = () => (
           <p className="section-description">{readiness.note}</p>
         </div>
 
-        <div className="card card--elevated">
-          <div className="card-body u-text-center">
+        <div className="card">
+          <div className="card-body">
             {readiness.items.map((item) => (
               <div key={item.label} className="u-mb-2">
-                <span className="u-font-semibold u-text-primary">{item.value}%</span>{' '}
+                <span className="u-font-semibold">{item.value}%</span>{' '}
                 {item.label}
               </div>
             ))}
@@ -210,9 +210,9 @@ const Teaching = () => (
         </div>
         <div className="grid grid--2 grid--gap-lg">
           {beyond.cards.map((card) => (
-            <div key={card.title} className="card card--elevated">
+            <div key={card.title} className="card">
               <div className="card-body">
-                <h4 className="u-text-primary u-mb-1">{card.title}</h4>
+                <h4 className="u-mb-1">{card.title}</h4>
                 <p className="u-mb-0">{card.body}</p>
               </div>
             </div>
@@ -226,9 +226,9 @@ const Teaching = () => (
         </div>
         <div className="grid grid--2 grid--gap-lg">
           {teachingPrinciples.map((principle) => (
-            <div key={principle.title} className="card card--elevated">
+            <div key={principle.title} className="card">
               <div className="card-body">
-                <h4 className="u-text-primary u-mb-1">{principle.title}</h4>
+                <h4 className="u-mb-1">{principle.title}</h4>
                 <p className="u-mb-0">{principle.body}</p>
               </div>
             </div>

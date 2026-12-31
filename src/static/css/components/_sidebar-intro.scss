@@ -1,15 +1,6 @@
 // Sidebar intro container styles for light mode
 .sidebar-intro-container {
-  background-color: var(--bg-primary);
-  border-radius: 8px;
-  padding: 1.5em;
   margin: 1.5em;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-  transition: box-shadow 0.3s ease;
-  
-  &:hover {
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
-  }
   
   #intro {
     padding: 2em 0 0 0;  // Add padding above the image
@@ -18,10 +9,6 @@
     
     .logo {
       margin-bottom: 0;
-      
-      img {
-        border-radius: 8px;
-      }
     }
   }
   

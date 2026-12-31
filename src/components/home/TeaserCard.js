@@ -9,10 +9,7 @@ const TeaserCard = ({ quote, cta, to }) => (
   <figure className="teaser-card">
     <blockquote className="teaser-quote">{quote}</blockquote>
     <figcaption className="teaser-footer">
-      <Link to={to} className="link-with-arrow">
-        {cta}
-        <span className="arrow">→</span>
-      </Link>
+      <Link to={to} className="teaser-link">{cta}</Link>
     </figcaption>
   </figure>
 );

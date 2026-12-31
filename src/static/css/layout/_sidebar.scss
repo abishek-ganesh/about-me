@@ -30,6 +30,12 @@
 			padding-top: 0;
 		}
 
+		// Line up with the intro above, which is inset by the same amount
+		> #footer {
+			margin-left: 1.5em;
+			margin-right: 1.5em;
+		}
+
 		// Remove gap between intro and blurb
 		#intro + .blurb {
 			border-top: 0;

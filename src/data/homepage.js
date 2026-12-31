@@ -3,8 +3,8 @@ import { teaserQuote } from './teaching';
 
 // Section configuration for sidebar TOC
 export const homepageSections = [
-  { id: 'about', label: 'About' },
   { id: 'signposts', label: 'Around the Site' },
+  { id: 'about', label: 'About' },
 ];
 
 // The homepage's index into the rest of the site. Each card quotes the page it
@@ -33,7 +33,7 @@ export const signposts = [
   },
 ];
 
-// Sits beside the bio - the Bourdain line in the last paragraph, as a photo.
+// Closes out the bio - the Bourdain line in the last paragraph, as a photo.
 export const aboutPhoto = {
   src: '/images/home/salvei-vegan-mexico.jpg',
   alt: 'Abishek smiling outside Salvei, a vegan restaurant in Mexico, lit by string lights at night',

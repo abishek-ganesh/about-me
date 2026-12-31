@@ -1,20 +1,10 @@
 // About Page Styles
 
-.about-hero {
-  margin-bottom: 3rem;
-  
-  &-content {
-    // Removed flex layout since we don't have photo anymore
-  }
-  
-  &-text {
-    .intro-text {
-      font-size: 1.1rem;
-      line-height: 1.8;
-      color: var(--color-text);
-      margin: 0;
-    }
-  }
+.intro-text {
+  max-width: 62ch;
+  font-size: 1.125rem;
+  line-height: 1.7;
+  margin: 0;
 }
 
 .journey-timeline {
@@ -26,8 +16,6 @@
   }
   
   .timeline-photo {
-    text-align: center;
-    
     .timeline-content {
       margin-top: 1rem;
       
@@ -48,13 +36,10 @@
 
 // Single photo that closes out a page, sitting above the quote
 .page-closing-photo {
-  margin: 0 auto;
   max-width: 420px;
-  text-align: center;
 
   // Height auto so the shared square crop does not cut off the photo
   .animated-photo {
-    margin: 0 auto;
     height: auto;
   }
 
@@ -75,14 +60,11 @@
   display: block;
   font-size: 1.8rem;
   font-weight: 700;
-  color: var(--color-primary);
-  margin-bottom: 0.5rem;
+  line-height: 1.2;
+  margin-bottom: 0.25rem;
 }
 
 .metric-label {
   display: block;
-  font-size: 0.9rem;
-  color: var(--color-text-light);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  font-weight: 600;
 }

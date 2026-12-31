@@ -14,10 +14,9 @@
 		.copyright {
 			color: var(--text-tertiary);
 			font-family: _font(family-heading);
-			font-size: 0.5em;
+			font-size: 0.75em;
 			font-weight: _font(weight-heading);
 			letter-spacing: _font(kerning-heading);
-			text-transform: uppercase;
 		}
 
 		body.single & {

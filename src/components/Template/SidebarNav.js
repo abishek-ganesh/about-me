@@ -38,7 +38,6 @@ const SidebarNav = ({ sections }) => {
               onClick={(e) => handleClick(e, section.id)}
               aria-current={activeSection === section.id ? 'true' : undefined}
             >
-              <span className="sidebar-nav__indicator" />
               <span className="sidebar-nav__label">{section.label}</span>
             </a>
           </li>

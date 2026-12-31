@@ -20,14 +20,14 @@ const Index = () => {
           </HeroIntro>
         </section>
 
-        {/* About Section */}
-        <section id="about" className="homepage-section">
-          <AboutSection />
-        </section>
-
         {/* Signposts into the rest of the site */}
         <section id="signposts" className="homepage-section">
           <SignpostSection />
+        </section>
+
+        {/* About Section */}
+        <section id="about" className="homepage-section">
+          <AboutSection />
         </section>
       </article>
     </Main>

@@ -28,7 +28,7 @@ const About = () => {
 
       <section id="overview" className="about-hero u-mb-4">
         <div className="about-hero-content">
-          <div className="about-hero-text card card--gradient">
+          <div className="about-hero-text">
             <p className="intro-text">
             I started in mathematics and finished with a master&apos;s in computer science. in between, after moving to
             California, I kept taking classes while working full-time: marketing, business administration, and project
@@ -40,24 +40,24 @@ const About = () => {
         </div>
       </section>
 
-      <section id="focus" className="card card--elevated">
+      <section id="focus" className="card">
         <div className="card-header">
           <h3>Current Focus</h3>
         </div>
         <div className="card-body">
           <div className="list list--none u-mb-0">
             <div className="list-item u-mb-2">
-              <h4 className="u-text-primary u-mb-1">Building at Appa Health</h4>
+              <h4 className="u-mb-1">Building at Appa Health</h4>
               <p>VP of Technology &amp; AI, leading the platform that fosters human connection between certified,
                  credentialed mentors and teenagers.</p>
             </div>
             <div className="list-item u-mb-2">
-              <h4 className="u-text-primary u-mb-1">Consulting Across Sectors</h4>
+              <h4 className="u-mb-1">Consulting Across Sectors</h4>
               <p>Fortune 500 enterprises, healthcare startups, and nonprofits..whichever approach the problem
                  actually needs, including the times it needs no AI at all.</p>
             </div>
             <div className="list-item u-mb-2">
-              <h4 className="u-text-primary u-mb-1">Teaching</h4>
+              <h4 className="u-mb-1">Teaching</h4>
               <p>six months taking a cohort from Python fundamentals to agentic systems..making complex ideas
                  accessible is the part I care about most.</p>
             </div>
@@ -69,7 +69,7 @@ const About = () => {
         <div className="section-header">
           <h2>How I Got Here</h2>
         </div>
-        <div className="card card--gradient">
+        <div className="card">
           <div className="card-body">
             <p className="u-text-lg">
               studying mathematics at Ohio State taught me to sit with a problem until it gives in..the marketing and
@@ -98,7 +98,7 @@ const About = () => {
         <div className="section-header">
           <h2>The Part I Am Proudest Of</h2>
         </div>
-        <div className="card card--elevated">
+        <div className="card">
           <div className="card-body">
             <p className="u-text-lg u-mb-3">
               i teach AI engineering. my first cohorts ran six months, Python fundamentals through agentic systems,
@@ -106,15 +106,15 @@ const About = () => {
               Academy. i teach what is actually used in production, and make sure nobody is ever embarrassed to ask a
               basic question..my students put it better than I can.
             </p>
-            <div className="grid grid--3 u-text-center u-mb-3">
+            <div className="grid grid--3 u-mb-3">
               {teachingStats.map((stat) => (
                 <div key={stat.label}>
-                  <div className="u-text-2xl u-text-primary u-font-bold">{stat.value}</div>
+                  <div className="u-text-2xl u-font-bold">{stat.value}</div>
                   <div className="u-text-sm u-text-muted">{stat.label}</div>
                 </div>
               ))}
             </div>
-            <div className="u-text-center">
+            <div>
               <Link to="/teaching" className="btn btn--secondary">read what they said</Link>
             </div>
           </div>
@@ -126,7 +126,6 @@ const About = () => {
           src="/images/venice.JPG"
           alt="Abishek in Venice, Italy"
           size="medium"
-          shape="rounded"
           animation="slideUp"
         />
         <figcaption>Venice..deploying AI across industries and around the world.</figcaption>
