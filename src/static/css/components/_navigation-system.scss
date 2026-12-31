@@ -25,14 +25,11 @@ body {
   width: 100%;
   z-index: _misc(z-index-base);
   transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-              box-shadow 0.3s ease,
               background-color var(--transition-speed) var(--transition-ease);
-  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.04);
   
   // Hide animation when scrolling down
   &.nav-hidden {
     transform: translateY(-100%);
-    box-shadow: none;
   }
 
   a {
@@ -49,11 +46,12 @@ body {
     padding: 0 2em 0 0;
     white-space: nowrap;
     margin: 0 0 0 auto;
+    text-transform: none;
 
     a {
       font-size: 0.85em;
       font-weight: 700;
-      letter-spacing: 0.02em;
+      letter-spacing: 0;
       color: var(--text-primary);
       transition: color 0.2s ease;
       
@@ -154,14 +152,11 @@ body {
   border-top: 1px solid var(--border-primary);
   z-index: 9999;
   padding: 0;
-  box-shadow: 0 -4px 30px rgba(0, 0, 0, 0.08);
-  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-              box-shadow 0.3s ease;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   
   // Hide animation when scrolling down
   &.nav-hidden {
     transform: translateY(100%);
-    box-shadow: none;
   }
 
   .mobile-nav-list {
@@ -190,6 +185,7 @@ body {
         justify-content: center;
         padding: 0.625rem 0.25rem;
         color: var(--text-secondary);
+        border-bottom: 0;
         text-decoration: none;
         transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
         position: relative;
@@ -202,11 +198,8 @@ body {
         }
 
         .mobile-nav-label {
-          font-size: 0.7rem;
+          font-size: 0.9rem;
           font-weight: 600;
-          letter-spacing: 0.2px;
-          text-transform: uppercase;
-          opacity: 0.85;
           transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
           max-width: 100%;
           overflow: hidden;
@@ -224,8 +217,7 @@ body {
           }
 
           .mobile-nav-label {
-            font-size: 0.55rem;
-            letter-spacing: 0;
+            font-size: 0.75rem;
           }
         }
 
@@ -238,7 +230,6 @@ body {
             }
             
             .mobile-nav-label {
-              opacity: 1;
               color: var(--accent-primary);
             }
           }
@@ -254,7 +245,6 @@ body {
           }
 
           .mobile-nav-label {
-            opacity: 1;
             color: var(--accent-primary);
             font-weight: 700;
           }
@@ -268,7 +258,6 @@ body {
             right: 20%;
             height: 2px;
             background: var(--accent-primary);
-            border-radius: 0 0 2px 2px;
             animation: slideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
           }
         }
@@ -292,7 +281,6 @@ body {
   #header {
     background: rgba(var(--nav-bg-rgb), 0.95);
     border-bottom-color: var(--border-primary);
-    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.2);
     
     h1 a {
       color: var(--text-primary);
@@ -319,7 +307,6 @@ body {
   .mobile-nav {
     background: rgba(var(--bg-primary-rgb), 0.95);
     border-top-color: var(--border-primary);
-    box-shadow: 0 -4px 30px rgba(0, 0, 0, 0.3);
     
     .mobile-nav-list .mobile-nav-item a {
       color: var(--text-secondary);

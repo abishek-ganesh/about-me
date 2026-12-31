@@ -16,34 +16,15 @@
 			width: 100%;
 			cursor: default;
 			
-			// Flashy photo showcase
-			&:before {
-				content: '';
-				position: absolute;
-				top: -2px;
-				left: -2px;
-				right: -2px;
-				bottom: -2px;
-				background: linear-gradient(45deg, #ff0080, #ff8c00, #40e0d0, #ff0080);
-				background-size: 400% 400%;
-				border-radius: 8px;
-				z-index: -1;
-				animation: gradient-border 3s ease infinite;
-				opacity: 0;
-				transition: opacity 0.3s ease;
-			}
-			
-			&:hover:before {
-				opacity: 1;
-			}
-
 			img {
 				width: 100%;
 				height: auto;
-				border-radius: 8px;
+				// Trimmed a little so the section links below it clear the bottom bar
+				aspect-ratio: 12 / 13;
+				object-fit: cover;
+				object-position: 50% 0;
 				display: block;
-				box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-				transition: transform 0.3s ease, box-shadow 0.3s ease;
+				transition: transform 0.3s ease;
 				
 				// Only animate on first page load
 				&.first-load {
@@ -53,7 +34,6 @@
 			
 			&:hover img {
 				transform: scale(1.02);
-				box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
 			}
 			
 			// Text overlay
@@ -75,6 +55,8 @@
 					color: #fff;
 					font-size: 1.5em;
 					font-weight: 700;
+					text-transform: none;
+					letter-spacing: 0;
 					margin: 0 0 0.5rem 0;
 					text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
 				}
@@ -111,12 +93,6 @@
 			}
 		}
 		
-		@keyframes gradient-border {
-			0% { background-position: 0% 50%; }
-			50% { background-position: 100% 50%; }
-			100% { background-position: 0% 50%; }
-		}
-
 		header {
 			display: none; // Hide redundant header since info is in overlay
 		}

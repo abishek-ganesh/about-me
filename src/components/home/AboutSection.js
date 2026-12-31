@@ -11,7 +11,7 @@ const AboutSection = () => {
       <h2 className="section-heading">About</h2>
 
       <div className="about-layout">
-        <div className="about-bio card card--gradient">
+        <div className="about-bio">
           {aboutContent.bio.map((paragraph, index) => (
             <p key={index} className="about-paragraph">
               {paragraph}
@@ -24,7 +24,6 @@ const AboutSection = () => {
             src={aboutPhoto.src}
             alt={aboutPhoto.alt}
             size="full"
-            shape="rounded"
             animation="slideUp"
           />
           <figcaption>{aboutPhoto.caption}</figcaption>

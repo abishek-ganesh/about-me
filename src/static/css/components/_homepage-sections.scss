@@ -1,21 +1,26 @@
 // Homepage Sections Styles
 // Clean, minimal sections inspired by brittanychiang.com
 
+// The homepage sits straight on the page background: no frame, tint, or shadow.
+// (`#main article` in _dark-mode.scss gives every other page its panel.)
+#main article.homepage {
+  padding-top: 0;
+  background: none;
+  border: 0;
+
+  &,
+  &:hover {
+    box-shadow: none;
+  }
+}
+
 // Shared section styles
 .homepage-section {
-  padding: 4rem 0;
+  padding: 2.5rem 0;
   min-height: auto;
   display: flex;
   flex-direction: column;
   justify-content: center;
-
-  &:first-of-type {
-    padding-top: 2rem;
-  }
-
-  @media (max-width: 768px) {
-    padding: 3rem 0;
-  }
 }
 
 .section-content {
@@ -23,22 +28,12 @@
 }
 
 .section-heading {
-  font-size: 1rem;
+  font-size: 1.5rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  text-transform: none;
+  letter-spacing: -0.01em;
   color: var(--text-primary);
-  margin-bottom: 2.5rem;
-
-  &::before {
-    content: '';
-    display: inline-block;
-    width: 3em;
-    height: 1px;
-    background: var(--accent-primary);
-    margin-right: 1em;
-    vertical-align: middle;
-  }
+  margin-bottom: 1.5rem;
 }
 
 // About Section
@@ -49,7 +44,6 @@
   grid-template-columns: minmax(0, 1fr) 300px;
   gap: 2.5rem;
   align-items: start;
-  margin-bottom: 3rem;
 
   @media (max-width: 900px) {
     grid-template-columns: 1fr;
@@ -58,7 +52,7 @@
 }
 
 .about-bio {
-  margin-bottom: 0;
+  max-width: 62ch;
 }
 
 // Portrait shot - height auto so the shared component's square crop
@@ -124,42 +118,30 @@
 }
 
 // Teaser card - a pull quote from a page, with the link through to it.
-// Shared by every card in the homepage signpost list.
+// Shared by every entry in the homepage signpost list. Plain text on the page:
+// the quote is the design, so no box, stripe, or shadow.
 .signpost-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem;
+  gap: 2.25rem 3rem;
 
   @media (max-width: 768px) {
     grid-template-columns: 1fr;
   }
 }
 
-// Column flex so the link sits at the bottom and lines up across a grid row.
 .teaser-card {
-  display: flex;
-  flex-direction: column;
   margin: 0;
-  text-align: center;
-  padding: 1.25rem 1.5rem;
-  background: var(--bg-card);
-  border: 1px solid var(--border-primary);
-  border-left: 3px solid var(--accent-primary);
-  border-radius: 8px;
-
-  @media (max-width: 768px) {
-    padding: 1.25rem 1.5rem;
-  }
 }
 
 .teaser-quote {
-  flex: 1;
   margin: 0;
   padding: 0;
   border: 0;
-  font-size: 1rem;
-  font-style: italic;
-  line-height: 1.6;
+  font-size: 1.3rem;
+  font-style: normal;
+  line-height: 1.4;
+  text-wrap: balance;
   color: var(--text-primary);
 
   &::before {
@@ -172,60 +154,47 @@
 }
 
 .teaser-footer {
-  margin-top: 0.75rem;
+  margin-top: 0.5rem;
 }
 
-.link-with-arrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
+// --accent-hover rather than --accent-primary: the lighter blue is under 4.5:1 on white
+.teaser-link {
   font-size: 0.9375rem;
-  font-weight: 600;
-  color: var(--text-primary);
-  text-decoration: none;
-  transition: all 0.2s ease;
-
-  .arrow {
-    transition: transform 0.2s ease;
-  }
-
-  &:hover {
-    color: var(--accent-primary);
-
-    .arrow {
-      transform: translateX(4px);
-    }
-  }
+  font-weight: 500;
+  color: var(--accent-hover);
+  border-bottom: 1px solid currentColor;
 }
 
-// Hero Section Enhancements
+// Hero
 .homepage-hero {
-  min-height: 50vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 2rem 0;
+  padding: 3.5rem 0 3rem;
 
-  @media (max-width: 768px) {
-    min-height: 40vh;
+  @media (max-width: 736px) {
+    padding: 2.25rem 0 1.5rem;
   }
 }
 
 .hero-tagline {
-  font-size: clamp(1.25rem, 3vw, 1.75rem);
-  font-weight: 500;
-  color: var(--text-secondary);
+  font-size: clamp(2.1rem, 4.4vw, 3.4rem);
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
   margin: 0 0 1.5rem 0;
-  line-height: 1.4;
-  max-width: 600px;
+  line-height: 1.1;
+  max-width: 14em;
+  text-wrap: balance;
 }
 
 .hero-description {
-  font-size: 1rem;
+  font-size: 1.2rem;
   line-height: 1.7;
-  color: var(--text-tertiary);
-  max-width: 500px;
+  color: var(--text-primary);
+  max-width: 34em;
   margin: 0;
+  text-wrap: pretty;
+
+  @media (max-width: 736px) {
+    font-size: 1.1rem;
+  }
 }

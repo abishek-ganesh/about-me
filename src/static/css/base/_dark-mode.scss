@@ -84,16 +84,8 @@ code, pre {
   background-color: var(--bg-primary);  // Use main background color (white/dark)
   
   .sidebar-intro-container {
-    background-color: var(--bg-card);
-    border-radius: 8px;
-    padding: 1.5em;
+    padding: 0;
     margin: 1.5em;
-    box-shadow: var(--shadow-sm);
-    transition: box-shadow var(--transition-speed) var(--transition-ease);
-    
-    &:hover {
-      box-shadow: var(--shadow-md);
-    }
     
     #intro {
       padding: 2em 0 0 0;  // Add padding above the image

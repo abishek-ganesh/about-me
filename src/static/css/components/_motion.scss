@@ -1,5 +1,5 @@
 // Site motion: page entrances, scroll reveals, the homepage headline, reading
-// progress, and card hover. Timing comes from the --motion-* tokens. Every moving
+// and progress. Timing comes from the --motion-* tokens. Every moving
 // part is switched off under prefers-reduced-motion at the bottom of this file.
 
 // ---------------------------------------------------------------------------
@@ -134,32 +134,6 @@ $hero-type-pause: 1000ms; // after the headline, and after the line's pauseAfter
 }
 
 // ---------------------------------------------------------------------------
-// Homepage signpost cards: lift on hover, arrow slides right
-// ---------------------------------------------------------------------------
-
-.teaser-card {
-  transition:
-    transform var(--motion-fast) var(--motion-ease),
-    box-shadow var(--motion-fast) var(--motion-ease),
-    border-color var(--motion-fast) var(--motion-ease);
-}
-
-@media (hover: hover) {
-  .teaser-card:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-lg);
-  }
-
-  .teaser-card:hover .link-with-arrow {
-    color: var(--accent-primary);
-
-    .arrow {
-      transform: translateX(4px);
-    }
-  }
-}
-
-// ---------------------------------------------------------------------------
 // Reduced motion: everything lands in its final state immediately
 // ---------------------------------------------------------------------------
 
@@ -173,11 +147,5 @@ $hero-type-pause: 1000ms; // after the headline, and after the line's pauseAfter
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
-  }
-
-  .teaser-card,
-  .teaser-card:hover {
-    transform: none;
-    transition: none;
   }
 }
