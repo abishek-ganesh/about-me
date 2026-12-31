@@ -2,7 +2,7 @@ import React from 'react';
 import { aboutContent } from '../../data/homepage';
 
 /**
- * AboutSection - Short bio and key highlights
+ * AboutSection - Short bio, ending with a thank-you to the reader
  */
 const AboutSection = () => {
   return (
@@ -15,6 +15,7 @@ const AboutSection = () => {
             {paragraph}
           </p>
         ))}
+        <p className="about-paragraph">{aboutContent.thanks}</p>
       </div>
     </div>
   );
