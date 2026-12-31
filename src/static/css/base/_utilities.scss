@@ -17,17 +17,14 @@
 .u-my-2 { margin-top: 2rem !important; margin-bottom: 2rem !important; }
 
 // Text utilities
-.u-text-center { text-align: center !important; }
 
 // Text color utilities
-.u-text-primary { color: var(--primary-500) !important; }
 .u-text-muted { color: var(--neutral-600) !important; }
 
 // Font utilities
 .u-font-medium { font-weight: 500 !important; }
 .u-font-semibold { font-weight: 600 !important; }
 .u-font-bold { font-weight: 700 !important; }
-.u-font-italic { font-style: italic !important; }
 
 .u-text-sm { font-size: 0.875rem !important; }
 .u-text-base { font-size: 1rem !important; }
@@ -41,7 +38,6 @@
 
 // Flexbox utilities
 .u-flex-wrap { flex-wrap: wrap !important; }
-.u-justify-center { justify-content: center !important; }
 .u-justify-between { justify-content: space-between !important; }
 .u-gap-1 { gap: 1rem !important; }
 .u-gap-2 { gap: 2rem !important; }

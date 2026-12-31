@@ -1,32 +1,5 @@
 // Dark mode overrides that tokens alone can't express. The token values for both
 // themes live in libs/_tokens.scss.
-// Card headings in dark mode - use light text on dark surfaces
-:root.dark-mode {
-  .card, .card.card--elevated, .card.card--gradient, .box, .panel {
-    h1, h2, h3, h4, h5, h6 {
-      color: var(--text-primary) !important;
-    }
-
-    .card-body h1, .card-body h2, .card-body h3,
-    .card-body h4, .card-body h5, .card-body h6 {
-      color: var(--text-primary) !important;
-    }
-  }
-}
-
-// Light mode gradient cards - subtle and clean
-:root:not(.dark-mode) {
-  .card--gradient {
-    background: #f8fafc !important;
-    border: 1px solid rgba(0, 0, 0, 0.08);
-
-    h1, h2, h3, h4, h5, h6,
-    p, span, div, li,
-    * {
-      color: #212121 !important;
-    }
-  }
-}
 
 // Apply transitions for smooth theme switching
 body,
@@ -86,6 +59,12 @@ code, pre {
   .sidebar-intro-container {
     padding: 0;
     margin: 1.5em;
+
+    // Never crop the photo. Capping the column keeps it short enough that the
+    // section links below it clear the bottom bar.
+    @media (min-width: 981px) {
+      max-width: 16em;
+    }
     
     #intro {
       padding: 2em 0 0 0;  // Add padding above the image
@@ -148,12 +127,9 @@ code, pre {
   background-color: var(--bg-primary);
   
   article {
-    background-color: var(--bg-card);
-    box-shadow: var(--shadow-sm);
-    
-    &:hover {
-      box-shadow: var(--shadow-md);
-    }
+    // Pages sit straight on the page background: no frame, tint, or shadow
+    background: none;
+    border: 0;
   }
 }
 
@@ -260,21 +236,6 @@ table {
   }
 }
 
-// Grid layouts with cards in dark mode
-:root.dark-mode {
-  .grid {
-    &.grid--2, &.grid--3, &.grid--4 {
-      .card {
-        background-color: var(--bg-card) !important;
-
-        * {
-          color: var(--text-primary);
-        }
-      }
-    }
-  }
-}
-
 // Skills section
 .skills {
   h2, h3, h4 {
@@ -366,83 +327,6 @@ article, .post {
   }
 }
 
-// Cards, boxes and panels in dark mode - clean dark surfaces
-:root.dark-mode {
-  .card, .box, .panel, .feature-card, .skill-card, .content-box {
-    background: var(--bg-card) !important;
-    border: 1px solid var(--border-primary) !important;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2) !important;
-
-    &::before {
-      display: none !important;
-    }
-
-    &:hover {
-      background: var(--bg-tertiary) !important;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
-      border-color: rgba(88, 166, 255, 0.2) !important;
-    }
-
-    &.card--elevated {
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
-
-      &:hover {
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4) !important;
-      }
-    }
-
-    &.card--gradient {
-      background: var(--bg-tertiary) !important;
-      border: 1px solid var(--border-primary) !important;
-
-      * {
-        color: var(--text-primary) !important;
-      }
-
-      &:hover {
-        background: #252b33 !important;
-        border-color: rgba(88, 166, 255, 0.2) !important;
-      }
-    }
-
-    .card-header {
-      background: transparent !important;
-
-      h1, h2, h3, h4, h5, h6 {
-        color: var(--text-primary) !important;
-      }
-    }
-
-    .card-body {
-      background: transparent !important;
-
-      h1, h2, h3, h4, h5, h6 {
-        color: var(--text-primary) !important;
-      }
-
-      p, li, span, ul {
-        color: var(--text-secondary) !important;
-      }
-    }
-
-    h1, h2, h3, h4, h5, h6 {
-      color: var(--text-primary) !important;
-    }
-
-    p, li, span {
-      color: var(--text-secondary) !important;
-    }
-
-    .u-text-primary, .u-text-3xl, .u-font-bold, .metric-value {
-      color: var(--text-primary) !important;
-    }
-
-    .u-text-muted, .u-text-secondary, .metric-label, .u-text-sm {
-      color: var(--text-secondary) !important;
-    }
-  }
-}
-
 // Any div with white/light background
 div[style*="background-color: white"],
 div[style*="background-color: #fff"],
@@ -493,27 +377,13 @@ span[class*="date"]:not(.daterange), div[class*="date"]:not(.daterange), p[class
   }
 }
 
-.testimonial-quote-card {
-  .testimonial-quote-text {
-    color: var(--text-primary) !important;
-  }
-
-  .testimonial-quote-author {
-    border-top-color: var(--border-primary) !important;
-
-    .author-name {
-      color: var(--text-primary) !important;
-    }
-  }
-}
-
 // Secondary button as an accent outline in both themes. The white fill it
 // had glowed on dark cards and vanished on light ones. Scoped under #main to
 // beat the `.card *` color fallback and the later `.btn { border: none }`.
 #main .btn--secondary {
   background: transparent;
-  color: var(--accent-primary);
-  border: 2px solid var(--accent-primary);
+  color: var(--accent-hover);
+  border: 1px solid var(--accent-hover);
 
   &:hover:not(:disabled) {
     background: var(--accent-light);
@@ -530,7 +400,6 @@ span[class*="date"]:not(.daterange), div[class*="date"]:not(.daterange), p[class
   .badge,
   .pill,
   .chip,
-  .tag:not(.tag--primary):not(.tag--secondary):not(.tag--success):not(.tag--warning):not(.tag--info),
   .skill-bar,
   .skillbar,
   .skillbar-title,
@@ -578,64 +447,8 @@ span[class*="date"]:not(.daterange), div[class*="date"]:not(.daterange), p[class
   transition: none !important;
 }
 
-// ===================
-// Card text colors - adapt to theme
-// ===================
-:root:not(.dark-mode) {
-  .card,
-  .card.card--compact,
-  .card.card--elevated,
-  .card.card--gradient,
-  .box,
-  .panel {
-    * {
-      color: #1e293b;
-    }
-
-    h1, h2, h3, h4, h5, h6,
-    .card-header h1, .card-header h2, .card-header h3,
-    .card-header h4, .card-header h5, .card-header h6,
-    .card-body h1, .card-body h2, .card-body h3,
-    .card-body h4, .card-body h5, .card-body h6 {
-      color: #0f172a !important;
-    }
-
-    .u-text-2xl, .u-text-3xl, .u-text-xl,
-    .u-font-bold,
-    .u-text-primary {
-      color: #0f172a !important;
-    }
-
-    p, li, span, div,
-    .u-text-sm, .u-text-muted, .u-text-secondary {
-      color: #475569 !important;
-    }
-
-    a:not(.btn) {
-      color: #2563eb !important;
-
-      &:hover {
-        color: #1d4ed8 !important;
-      }
-    }
-  }
-}
-// ===================
-// Coursework
-// ===================
-// The "global fallback for any missed text" block above sets
-// `#main p, li, span, label, div` and `#main h1-h6` to --text-primary. At
-// specificity 101 that outranks the plain class rules these elements carry, so
-// the course labels and numbers lose their accent and read as
-// body text. Scoping under #main takes it back without !important.
-#main {
-  // The heading fallback above is !important, so matching it is the only way
-  // to keep this group label from reading as a full-strength heading.
-  .course-school {
-    color: var(--text-secondary) !important;
-  }
-
-  .course-number {
-    color: var(--accent-primary);
-  }
+// "Global fallback for any missed text" above outranks plain class rules, so the
+// quieter course numbers are set here.
+#main .course-number {
+  color: var(--text-secondary);
 }

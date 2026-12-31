@@ -31,7 +31,7 @@ const Vegan = () => (
         <div className="section-header">
           <h2>The Energy</h2>
         </div>
-        <div className="card card--gradient">
+        <div className="card">
           <div className="card-body">
             <p className="u-text-lg">
               when people see everything I juggle - the consulting, the teaching, the projects,
@@ -57,13 +57,12 @@ const Vegan = () => (
               src={photo.src}
               alt={photo.alt}
               size="full"
-              shape="rounded"
               animation="slideUp"
               delay={i * 150}
             />
           ))}
         </div>
-        <p className="u-text-sm u-text-muted u-text-center u-mt-2">
+        <p className="u-text-sm u-text-muted u-mt-2">
           Pisa, Italy..my sister keeps the tower up; I supply the Bruce Lee energy.
         </p>
 
@@ -75,7 +74,6 @@ const Vegan = () => (
                   src={photo.src}
                   alt={photo.alt}
                   size="medium"
-                  shape="rounded"
                   animation="slideUp"
                   delay={i * 200}
                 />
@@ -97,11 +95,11 @@ const Vegan = () => (
             <Link
               key={decision.rank}
               to={decision.to}
-              className="card card--elevated card--link"
+              className="card card--link"
             >
               <div className="card-body">
                 <span className="metric-value">{decision.rank}</span>
-                <h4 className="u-text-primary u-mb-2">{decision.title}</h4>
+                <h4 className="u-mb-2">{decision.title}</h4>
                 <p className="u-text-sm u-mb-0">{decision.body}</p>
               </div>
             </Link>
@@ -119,7 +117,6 @@ const Vegan = () => (
                   src={photo.src}
                   alt={photo.alt}
                   size="medium"
-                  shape="rounded"
                   animation="slideUp"
                   delay={i * 200}
                 />
@@ -137,7 +134,7 @@ const Vegan = () => (
         <div className="section-header">
           <h2>The Dream</h2>
         </div>
-        <div className="card card--elevated u-mb-3">
+        <div className="card u-mb-3">
           <div className="card-body">
             <p className="u-text-lg u-mb-0">
               i try not to preach about this..i know the topic makes people uncomfortable, and
@@ -147,7 +144,7 @@ const Vegan = () => (
             </p>
           </div>
         </div>
-        <div className="card card--gradient">
+        <div className="card">
           <div className="card-body">
             <p className="u-text-lg">
               my dream is a vegan world..people laugh when I say that out loud. but we do not
@@ -161,7 +158,7 @@ const Vegan = () => (
               i believe the butchering of animals can join that list. why can&apos;t we live in a
               world where that thought is unthinkable?
             </p>
-            <p className="u-text-xl u-text-primary u-font-bold u-text-center u-my-2">
+            <p className="u-text-xl u-font-bold u-my-2">
               if we can&apos;t hurt a chicken, how can we hurt a human?
             </p>
             <p className="u-text-lg u-mb-0">
@@ -184,7 +181,6 @@ const Vegan = () => (
                   src={photo.src}
                   alt={photo.alt}
                   size="medium"
-                  shape="rounded"
                   animation="slideUp"
                   delay={i * 200}
                 />

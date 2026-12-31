@@ -4,7 +4,6 @@
   // Closes out a page: one quiet line. When it links out it stays quiet -
   // inheriting the accent link color would turn the egg into a call to action.
   &--footer {
-    text-align: center;
     font-size: 0.8rem;
     line-height: 1.5;
     color: var(--text-secondary, #666);

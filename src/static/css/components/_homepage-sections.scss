@@ -1,17 +1,8 @@
 // Homepage Sections Styles
 // Clean, minimal sections inspired by brittanychiang.com
 
-// The homepage sits straight on the page background: no frame, tint, or shadow.
-// (`#main article` in _dark-mode.scss gives every other page its panel.)
 #main article.homepage {
   padding-top: 0;
-  background: none;
-  border: 0;
-
-  &,
-  &:hover {
-    box-shadow: none;
-  }
 }
 
 // Shared section styles
@@ -30,37 +21,22 @@
 .section-heading {
   font-size: 1.5rem;
   font-weight: 700;
-  text-transform: none;
   letter-spacing: -0.01em;
   color: var(--text-primary);
   margin-bottom: 1.5rem;
 }
 
 // About Section
-// Bio and photo share a row on desktop; the photo drops below the text on
-// narrow screens rather than shrinking into a thumbnail.
-.about-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 300px;
-  gap: 2.5rem;
-  align-items: start;
-
-  @media (max-width: 900px) {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-}
-
+// One column: the bio, then the photo its last paragraph leads into.
 .about-bio {
   max-width: 62ch;
 }
 
 // Portrait shot - height auto so the shared component's square crop
-// does not behead it. Sticks alongside the bio on tall viewports.
+// does not behead it.
 .about-photo {
-  margin: 0;
-  position: sticky;
-  top: 2rem;
+  margin: 2.5rem 0 0;
+  max-width: 420px;
 
   .animated-photo--full {
     height: auto;
@@ -74,12 +50,7 @@
     margin-top: 0.75rem;
     font-size: 0.875rem;
     line-height: 1.5;
-    color: var(--text-muted, var(--text-secondary));
-  }
-
-  @media (max-width: 900px) {
-    position: static;
-    max-width: 360px;
+    color: var(--text-secondary);
   }
 }
 
@@ -92,29 +63,6 @@
   &:last-child {
     margin-bottom: 0;
   }
-}
-
-// Experience Section
-.experience-item {
-  padding-left: 1.5rem;
-  border-left: 2px solid var(--border-primary);
-  transition: border-color 0.3s ease;
-
-  &:hover {
-    border-left-color: var(--accent-primary);
-  }
-}
-
-.btn {
-  display: inline-block;
-  padding: 0.875rem 2rem;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  text-decoration: none;
-  border-radius: 6px;
-  transition: all 0.2s ease;
-  cursor: pointer;
-  border: none;
 }
 
 // Teaser card - a pull quote from a page, with the link through to it.
@@ -177,7 +125,6 @@
 .hero-tagline {
   font-size: clamp(2.1rem, 4.4vw, 3.4rem);
   font-weight: 600;
-  text-transform: none;
   letter-spacing: -0.02em;
   color: var(--text-primary);
   margin: 0 0 1.5rem 0;

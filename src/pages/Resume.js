@@ -34,12 +34,12 @@ const ResumeEntry = ({ job }) => (
               job.company
             )}
           </h3>
-          <span className="u-text-primary u-font-medium"> - {job.position}</span>
+          <span className="u-font-medium"> - {job.position}</span>
         </div>
-        <span className="tag tag--small tag--neutral">{job.daterange}</span>
+        <span className="tag">{job.daterange}</span>
       </div>
     </div>
-    <ul className="list list--chevron">
+    <ul className="list">
       {job.points.map((point, index) => (
         <li key={index} className="list-item">{point}</li>
       ))}
@@ -70,7 +70,7 @@ const Resume = () => (
 
       <section id="experience" className="section-content">
         <div className="section-header">
-          <h2 className="with-accent">Professional Experience</h2>
+          <h2>Professional Experience</h2>
         </div>
         <div className="experience-timeline">
           {positions.map((job) => (
@@ -81,7 +81,7 @@ const Resume = () => (
 
       <section id="volunteering" className="section-content u-mt-4">
         <div className="section-header">
-          <h2 className="with-accent">Volunteering</h2>
+          <h2>Volunteering</h2>
         </div>
         <div className="experience-timeline">
           {volunteering.map((job) => (
@@ -92,12 +92,12 @@ const Resume = () => (
 
       <section id="education" className="section-content u-mt-4">
         <div className="section-header">
-          <h2 className="with-accent">Education</h2>
+          <h2>Education</h2>
           <Quote id="education" variant="section" className="section-description" />
         </div>
         <div className="grid grid--auto-lg grid--gap-lg">
           {degrees.map((degree) => (
-            <div key={degree.school} className="card card--elevated u-text-center">
+            <div key={degree.school} className="card">
               <div className="card-body">
                 {degree.logo && (
                   <div className="school-logo">
@@ -114,13 +114,13 @@ const Resume = () => (
                     degree.school
                   )}
                 </h3>
-                <div className="u-text-primary u-font-medium u-mb-2">{degree.degree}</div>
-                <div className="u-flex u-flex-wrap u-justify-center u-gap-1">
-                  <span className="tag tag--neutral">{degree.year}</span>
-                  {degree.gpa && <span className="tag tag--neutral">GPA: {degree.gpa}</span>}
+                <div className="u-font-medium u-mb-2">{degree.degree}</div>
+                <div className="u-flex u-flex-wrap u-gap-1">
+                  <span className="tag">{degree.year}</span>
+                  {degree.gpa && <span className="tag">GPA: {degree.gpa}</span>}
                 </div>
                 {degree.details && (
-                  <div className="u-text-muted u-font-italic u-mt-2">{degree.details}</div>
+                  <div className="u-text-muted u-mt-2">{degree.details}</div>
                 )}
               </div>
             </div>
@@ -130,7 +130,7 @@ const Resume = () => (
 
       <section id="courses" className="section-content u-mt-4">
         <div className="section-header">
-          <h2 className="with-accent">Coursework</h2>
+          <h2>Coursework</h2>
           <p className="section-description">
             every course links through to its catalog page.
           </p>

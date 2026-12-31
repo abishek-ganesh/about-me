@@ -12,64 +12,12 @@
   min-height: calc(100vh - 200px); // Account for header/footer
 }
 
-// Page-specific styles consolidated from individual files
+// Resume entries: whitespace separates them, no rail or dots
+#resume .experience-item {
+  padding-left: 0;
+  margin-bottom: 3rem;
 
-// About page - Metrics display
-#about {
-  .metric-value {
-    font-size: 1.75rem;
-    font-weight: 700;
-    color: var(--primary-500);
-    display: block;
-    margin-bottom: 0.25rem;
-  }
-  
-  .metric-label {
-    font-size: 0.875rem;
-    color: var(--neutral-600);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-  }
-}
-
-// Resume page - Timeline
-#resume {
-  // Timeline styles for experience section. Each item owns its rule so it can
-  // light up on hover, the same accent behaviour the homepage list had.
-  .experience-timeline {
-    position: relative;
-
-    .experience-item {
-      position: relative;
-      padding-left: 3rem;
-      margin-bottom: 3rem;
-      border-left: 2px solid var(--neutral-200);
-      transition: border-color duration(base) ease;
-
-      &:hover {
-        border-left-color: var(--primary-500);
-      }
-
-      @media (max-width: 768px) {
-        padding-left: 0;
-        border-left: none;
-      }
-
-      &:before {
-        content: '';
-        position: absolute;
-        left: -8px;
-        top: 0.5rem;
-        width: 14px;
-        height: 14px;
-        background: white;
-        border: 3px solid var(--primary-500);
-        border-radius: 50%;
-
-        @media (max-width: 768px) {
-          display: none;
-        }
-      }
-    }
+  h3 {
+    font-size: 1rem;
   }
 }

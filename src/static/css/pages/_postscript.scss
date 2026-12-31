@@ -5,6 +5,11 @@
 // components/_homepage-sections.scss; both that rule and the homepage contact
 // section it styled are gone now.
 
+// --accent-hover: the lighter accent is under 4.5:1 on white
+.stat-link {
+  color: var(--accent-hover);
+}
+
 .postscript-intro {
   margin-bottom: 3rem;
 
@@ -16,16 +21,12 @@
     @media (max-width: 768px) {
       flex-direction: column;
       gap: 2rem;
-      text-align: center;
+      align-items: flex-start;
     }
   }
 
   .postscript-photo {
     flex-shrink: 0;
-
-    @media (max-width: 768px) {
-      margin: 0 auto;
-    }
   }
 
   &-text {

@@ -237,7 +237,7 @@ $transitions: (
 		weight-heading:				font-weight(semibold),
 		weight-heading-bold:		font-weight(bold),
 		weight-heading-extrabold:	font-weight(extrabold),
-		kerning-heading:			map-get(map-get($typography, letter-spacing), wide)
+		kerning-heading:			map-get(map-get($typography, letter-spacing), normal)
 	);
 
 /// Gets a duration value.

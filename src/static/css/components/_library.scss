@@ -1,112 +1,36 @@
 // Component library - reusable components
 
 // Card component
-// Card text is centered site-wide, matching the testimonial cards.
+// A card is a group of text, not a surface: no box, tint, shadow, or hover lift.
+// Whitespace in the grid separates one from the next.
 .card {
-  text-align: center;
-  background: var(--bg-primary);
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  border-radius: 0.75rem;
-  padding: 2rem;
-  transition: all duration(base) ease;
-  position: relative;
-  overflow: hidden;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.06);
-
-  &::before {
-    display: none;
-  }
-
-  @media (max-width: 768px) {
-    padding: 1.5rem;
-  }
-
-  &:hover {
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.04);
-    transform: translateY(-2px);
-    border-color: rgba(0, 0, 0, 0.12);
-  }
-
-  // Variants
-  &--elevated {
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
-
-    &:hover {
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1), 0 2px 6px rgba(0, 0, 0, 0.04);
-      transform: translateY(-4px);
-    }
-  }
-
-  &--compact {
-    padding: 1.5rem;
-
-    @media (max-width: 768px) {
-      padding: 1rem;
-    }
-  }
-
-  &--gradient {
-    background: #f8fafc !important;
-    border: 1px solid rgba(59, 130, 246, 0.1);
-    color: var(--neutral-900);
-
-    &::before {
-      display: none;
-    }
-
-    h1, h2, h3, h4, h5, h6,
-    .card-header h3,
-    .card-body,
-    p, span, div, li {
-      color: var(--neutral-900) !important;
-    }
-
-    .u-text-muted,
-    .u-text-secondary,
-    .metric-label {
-      color: var(--neutral-600) !important;
-    }
-
-    .u-text-primary,
-    .metric-value {
-      color: var(--neutral-900) !important;
-    }
-
-    &:hover {
-      background: #f1f5f9 !important;
-      border-color: rgba(59, 130, 246, 0.18);
-    }
-  }
-  
-  // Card header - transparent to show card gradient
   .card-header {
     margin-bottom: 1.5rem;
-    background: transparent;
-    position: relative;
-    z-index: 1;
 
     h3 {
       font-size: 1.5rem;
-      color: var(--neutral-900);
       margin-bottom: 0.5rem;
-      font-weight: 600;
     }
   }
 
-  // Card body - transparent to show card gradient
   .card-body {
-    color: var(--neutral-700);
-    line-height: 1.6;
-    background: transparent;
-    position: relative;
-    z-index: 1;
+    line-height: 1.7;
+  }
+
+  p {
+    max-width: 68ch;
+    margin-bottom: 1.25rem;
+  }
+
+  h3,
+  h4 {
+    font-size: 1.125rem;
   }
 }
 
 // Button component
 .btn {
   padding: 0.875rem 2rem;
-  border-radius: 0.5rem;
   text-decoration: none;
   font-weight: 500;
   font-size: 1rem;
@@ -127,13 +51,11 @@
   
   // Primary button
   &--primary {
-    background: var(--primary-500);
+    background: var(--primary-700);
     color: white;
     
     &:hover:not(:disabled) {
-      background: var(--primary-700);
-      transform: translateY(-2px);
-      box-shadow: shadow(md);
+      background: var(--primary-800);
       color: white;
     }
   }
@@ -215,30 +137,13 @@
   }
 }
 
-// Tag/Badge component
+// Tag: a short fact beside a heading (dates, GPA)
 .tag {
-  display: inline-block;
-  padding: 0.375rem 1rem;
-  border-radius: 9999px;
-  font-size: 0.875rem;
-  font-weight: 500;
-  text-decoration: none;
-  transition: all duration(base) ease;
-  
-  // Neutral tag
-  &--neutral {
-    background: var(--neutral-100);
-    color: var(--neutral-700);
-    
-    &:hover {
-      background: var(--neutral-200);
-    }
-  }
-  
-  // Size variants
-  &--small {
-    padding: 0.25rem 0.75rem;
-    font-size: 0.75rem;
+  font-size: 0.9375rem;
+
+  #main &,
+  #main & * {
+    color: var(--text-secondary);
   }
 }
 
@@ -253,7 +158,6 @@
     position: relative;
     padding-left: 1.5rem;
     margin-bottom: 0.75rem;
-    color: var(--neutral-700);
     line-height: 1.6;
     
     &:last-child {
@@ -262,18 +166,11 @@
     
     // Default bullet
     &:before {
-      content: '•';
+      content: '\2022';
       position: absolute;
       left: 0;
-      color: var(--primary-500);
+      color: var(--text-tertiary);
       font-weight: 600;
-    }
-  }
-  
-  // Chevron style
-  &--chevron {
-    .list-item:before {
-      content: '▸';
     }
   }
   
@@ -287,15 +184,4 @@
       }
     }
   }
-}
-
-// Status indicator
-.status {
-  display: inline-block;
-  padding: 0.25rem 0.75rem;
-  border-radius: 9999px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
 }

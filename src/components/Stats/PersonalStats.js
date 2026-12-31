@@ -13,19 +13,19 @@ const PersonalStats = () => {
   const hometowns = getPersonalStat('hometowns');
 
   return (
-    <div className="card card--elevated">
+    <div className="card">
       <div className="card-body">
         <div className="grid grid--4 grid--gap-lg">
-          <div className="u-text-center">
-            <div className="u-text-sm u-text-muted u-text-uppercase u-mb-1 u-font-semibold">Current Age</div>
-            <div className="u-text-2xl u-font-bold u-text-primary" style={{ fontFamily: "'Courier New', monospace" }}>
+          <div>
+            <div className="u-text-sm u-text-muted u-mb-1 u-font-semibold">Current Age</div>
+            <div className="u-text-2xl u-font-bold" style={{ fontVariantNumeric: 'tabular-nums' }}>
               {getPersonalStat('age').value}
             </div>
           </div>
-          <div className="u-text-center u-relative">
-            <div className="u-text-sm u-text-muted u-text-uppercase u-mb-1 u-font-semibold">Places I Call Home</div>
+          <div className="u-relative">
+            <div className="u-text-sm u-text-muted u-mb-1 u-font-semibold">Places I Call Home</div>
             {hometowns.value.map((city) => (
-              <div key={city} className="u-font-bold u-text-primary">{city}</div>
+              <div key={city} className="u-font-bold">{city}</div>
             ))}
             <a
               href={location.link}
@@ -38,15 +38,14 @@ const PersonalStats = () => {
               <i className="fa fa-map-marker u-text-muted" />
             </a>
           </div>
-          <div className="u-text-center u-relative">
-            <div className="u-text-sm u-text-muted u-text-uppercase u-mb-1 u-font-semibold">Countries Visited</div>
-            <div className="u-text-2xl u-font-bold u-text-primary">
+          <div className="u-relative">
+            <div className="u-text-sm u-text-muted u-mb-1 u-font-semibold">Countries Visited</div>
+            <div className="u-text-2xl u-font-bold">
               <a
                 href={countries.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="u-text-primary"
-                style={{ textDecoration: 'none' }}
+                className="stat-link"
                 title="View travel map"
               >
                 {countries.value}
@@ -63,15 +62,14 @@ const PersonalStats = () => {
               <i className="fa fa-globe u-text-muted" />
             </a>
           </div>
-          <div className="u-text-center u-relative">
-            <div className="u-text-sm u-text-muted u-text-uppercase u-mb-1 u-font-semibold">US States Visited</div>
-            <div className="u-text-2xl u-font-bold u-text-primary">
+          <div className="u-relative">
+            <div className="u-text-sm u-text-muted u-mb-1 u-font-semibold">US States Visited</div>
+            <div className="u-text-2xl u-font-bold">
               <a
                 href={states.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="u-text-primary"
-                style={{ textDecoration: 'none' }}
+                className="stat-link"
                 title="View states map"
               >
                 {states.value}
