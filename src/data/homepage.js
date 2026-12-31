@@ -51,5 +51,5 @@ export const aboutContent = {
     "i'm a Kanye West fan, so there are lyrics tucked across this site for anyone who goes looking..and I'm vegan with a well-stamped passport and a real dream of becoming the next Anthony Bourdain - telling the story of a place through the food that's already there.",
   ],
   // Closes the section. The About page ends with its own, differently worded thank-you.
-  thanks: "thank you for reading this far, truly. connecting with people didn't come easy to me growing up, so you taking the time to get to know me is something I don't take for granted.",
+  thanks: "thank you for reading, and for trying to learn and get to know more about me.",
 };
