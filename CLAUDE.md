@@ -153,6 +153,13 @@ config is missing and the gate is silently off. Override a blocked push with
 - `curl` shows the head tags and the noscript copy, which is enough to check link
   previews. To check what visitors see, use a real browser.
 
+**Old service worker cleanup:**
+- `public/service-worker.js` must stay. The site registered a service worker from
+  August 2025 to March 2026, and browsers that visited then keep showing that old
+  copy until this file replaces it, clears the saved copies, and reloads the page.
+- `config-overrides.js` removes react-scripts' own worker, which would otherwise
+  overwrite that file in the build. Don't register a service worker again.
+
 **Clean URLs (No Hash Routing):**
 - Uses BrowserRouter instead of HashRouter for URLs without # symbols
 - URLs are clean: /resume instead of /#/resume
