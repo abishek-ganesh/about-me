@@ -34,11 +34,15 @@
 // Portrait shot - height auto so the shared component's square crop
 // does not behead it.
 .home-photo {
-  margin: 1.5rem 0;
+  margin: 1.5rem auto;
   max-width: 420px;
 
+  // Framed like a print. A shadow here would read as clickable.
   .animated-photo--full {
+    box-sizing: border-box;
     height: auto;
+    padding: 10px;
+    border: 1px solid var(--text-primary);
 
     .animated-photo__image {
       height: auto;
@@ -50,6 +54,7 @@
     font-size: 0.875rem;
     line-height: 1.5;
     color: var(--text-secondary);
+    text-align: center;
   }
 }
 
