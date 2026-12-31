@@ -131,20 +131,6 @@ const About = () => {
         <figcaption>Venice..deploying AI across industries and around the world.</figcaption>
       </figure>
 
-      <section id="thanks" className="section-content u-mt-4">
-        <div className="section-header">
-          <h2>Thank You for Reading</h2>
-        </div>
-        <p className="intro-text u-mb-2">
-          you made it all the way down here..you didn&apos;t have to take the time to learn about me, and you did.
-          that means a lot to me.
-        </p>
-        <p className="intro-text">
-          I hope something on this page was worth your time, and if our paths ever cross, I&apos;d love to get to
-          know you too.
-        </p>
-      </section>
-
       <Quote id="about" />
 
     </article>

@@ -50,6 +50,6 @@ export const aboutContent = {
     "i don't play much basketball anymore (protecting the knees), so the outlet became yoga, meditation, and weightlifting..i still watch plenty - my Ohio State Buckeyes every Saturday, the Seahawks every Sunday in the fall, and LeBron, from the great state of Ohio.",
     "i'm a Kanye West fan, so there are lyrics tucked across this site for anyone who goes looking..and I'm vegan with a well-stamped passport and a real dream of becoming the next Anthony Bourdain - telling the story of a place through the food that's already there.",
   ],
-  // Closes the section. The About page ends with its own, differently worded thank-you.
+  // Closes the section, in his own words. Keep it this simple.
   thanks: "thank you for reading, and for trying to learn and get to know more about me.",
 };
