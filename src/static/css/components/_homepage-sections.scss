@@ -27,15 +27,14 @@
 }
 
 // About Section
-// One column: the bio, then the photo its last paragraph leads into.
 .about-bio {
   max-width: 62ch;
 }
 
 // Portrait shot - height auto so the shared component's square crop
 // does not behead it.
-.about-photo {
-  margin: 2.5rem 0 0;
+.home-photo {
+  margin: 1.5rem 0;
   max-width: 420px;
 
   .animated-photo--full {

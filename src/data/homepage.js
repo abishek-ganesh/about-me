@@ -33,8 +33,8 @@ export const signposts = [
   },
 ];
 
-// Closes out the bio - the Bourdain line in the last paragraph, as a photo.
-export const aboutPhoto = {
+// Sits between Around the Site and the bio, whose last paragraph explains the caption.
+export const homePhoto = {
   src: '/images/home/salvei-vegan-mexico.jpg',
   alt: 'Abishek smiling outside Salvei, a vegan restaurant in Mexico, lit by string lights at night',
   caption: 'Mexico..research for the Bourdain thing.',

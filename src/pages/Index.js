@@ -1,7 +1,8 @@
 import React from 'react';
 
 import Main from '../layouts/Main';
-import { homepageSections, aboutContent } from '../data/homepage';
+import { homepageSections, aboutContent, homePhoto } from '../data/homepage';
+import AnimatedPhoto from '../components/common/AnimatedPhoto';
 
 // Section components
 import AboutSection from '../components/home/AboutSection';
@@ -24,6 +25,17 @@ const Index = () => {
         <section id="signposts" className="homepage-section">
           <SignpostSection />
         </section>
+
+        {/* Outside both sections, so jumping to About lands on its heading */}
+        <figure className="home-photo">
+          <AnimatedPhoto
+            src={homePhoto.src}
+            alt={homePhoto.alt}
+            size="full"
+            animation="slideUp"
+          />
+          <figcaption>{homePhoto.caption}</figcaption>
+        </figure>
 
         {/* About Section */}
         <section id="about" className="homepage-section">
