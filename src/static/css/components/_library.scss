@@ -56,7 +56,7 @@
     
     &:hover:not(:disabled) {
       background: var(--primary-800);
-      color: white;
+      color: white !important; // The global a:hover color is !important too
     }
   }
   
