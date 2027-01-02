@@ -18,7 +18,7 @@ const StructuredData = ({ type, customData }) => {
       name: 'Appa Health',
     },
     description: 'VP of Technology & AI at Appa Health and lead AI instructor. Years of AI in production, and a conviction that technology should help people.',
-    email: 'abishek.ganesh30@gmail.com',
+    email: 'hey@abishekganesh.com',
     sameAs: [
       'https://www.linkedin.com/in/abishek-ganesh',
       'https://github.com/abishek-ganesh',

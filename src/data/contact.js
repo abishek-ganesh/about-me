@@ -28,7 +28,7 @@ const data = [
     icon: faAngellist,
   },
   {
-    link: 'mailto:abishek.ganesh30@gmail.com',
+    link: 'mailto:hey@abishekganesh.com',
     label: 'Email',
     icon: faEnvelope,
   },
